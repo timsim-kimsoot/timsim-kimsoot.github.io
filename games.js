@@ -42,6 +42,10 @@ const ME = {
   why: t("Why a cheese? Cheese is comfort, and the splash under it is creativity.",
     "ทำไมต้องชีส? ชีสคือความสบายใจ ส่วนที่กระเซ็นอยู่ข้างใต้คือความคิดสร้างสรรค์"),
 
+  // Visitor numbers, only you see them. Make a free account at goatcounter.com and write its account name here.
+  // Leave it "" and nothing is counted.
+  stats: "kimsim",
+
   // Add as many skills as you want. Copy one { } line and change it.
   // proof: one sentence shown beside the name. Leave it "" and only the name shows.
   // pics: pictures or short MP4s from media/skills/, good for 3D models and particles.

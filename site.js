@@ -240,6 +240,28 @@ const onScreen = new IntersectionObserver(es => { for (const e of es) e.isInters
 
 const watch = el => { if (!calm.matches) el.querySelectorAll("video").forEach(v => onScreen.observe(v)); };
 
+// Visitor numbers on GoatCounter, off while ME.stats is empty. Your own computer is never counted.
+const ROBLOX = ["/roblox", "Roblox games"];
+let seen, counted;
+function count([path, title] = seen) {
+  seen = [path, title];
+  if (path === counted || !window.goatcounter?.count) return;
+  counted = path;
+  goatcounter.count({ path, title });
+}
+
+function startCounting() {
+  if (LOCAL || !ME.stats) return;
+  window.goatcounter = { no_onload: true };
+  const s = document.createElement("script");
+  s.dataset.goatcounter = `https://${ME.stats}.goatcounter.com/count`;
+  s.crossOrigin = "anonymous";
+  s.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+  s.onload = () => count();
+  s.src = "https://gc.zgo.at/count.v5.js";
+  document.head.append(s);
+}
+
 function show(event) {
   const [id, part] = (location.hash.slice(1) || "home").split("/");
   me = pick(ME); games = pick(GAMES);
@@ -255,8 +277,11 @@ function show(event) {
     page.querySelectorAll(".mascot").forEach(m => ["click", "pointerenter"].forEach(e => m.addEventListener(e, () => hop(m))));
     if (key === "home") hop(page.querySelector(".mascot"));
     // Remember in the address that the bar is open, so the back button returns to it
-    page.querySelector(".drop summary")?.addEventListener("click", e =>
-      history.replaceState(null, "", e.currentTarget.parentElement.open ? "#games" : "#roblox"));
+    page.querySelector(".drop summary")?.addEventListener("click", e => {
+      const open = !e.currentTarget.parentElement.open;
+      history.replaceState(null, "", open ? "#roblox" : "#games");
+      if (open) count(ROBLOX);
+    });
     page.querySelector("[data-play]")?.addEventListener("click", e => {
       e.target.parentElement.innerHTML = `<iframe src="${e.target.dataset.play}" title="${g.title}" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
     });
@@ -284,7 +309,8 @@ function show(event) {
   // Logos push the page down when they load, so wait for them before scrolling
   if (target) Promise.allSettled([...page.querySelectorAll(".wordmark")].map(i => i.decode())).then(() => target.scrollIntoView());
   else if (event) scrollTo(0, 0);
+  count(g ? [`/${g.id}`, g.title] : inRoblox ? ROBLOX : ["/", "Home"]);
 }
 
 if (typeof GAMES === "undefined") page.innerHTML = `<p class="oops">games.js has a typing mistake, often a missing comma or quote. Press F12 and open Console to see the line number.</p>`;
-else { addEventListener("hashchange", show); show(); }
+else { addEventListener("hashchange", show); show(); startCounting(); }

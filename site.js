@@ -8,7 +8,7 @@ let lang = new URLSearchParams(location.search).get("lang") || navigator.languag
 lang = lang.startsWith("th") ? "th" : "en";
 const TH = {
   "Contact": "ติดต่อ", "Say hello": "ทักทายกันได้", "Résumé": "Resume",
-  "Games": "เกม", "Skills": "ทักษะ", "More games": "เกมอื่น ๆ", "See how I made it": "ดูเบื้องหลังการทำ",
+  "Games": "เกม", "Skills": "ทักษะ", "More games": "เกมอื่น ๆ", "Back to more games": "กลับไปดูเกมอื่น ๆ", "See how I made it": "ดูเบื้องหลังการทำ",
   "What I do": "ทำอะไรได้บ้าง", "On this page": "ในหน้านี้",
   "What I owned": "ส่วนที่รับผิดชอบ", "What my teammates made": "ส่วนที่เพื่อนร่วมทีมทำ", "Play it": "ลองเล่น", "Start": "เริ่ม",
   "Best on a computer. The first load can take a minute.": "เล่นบนคอมพิวเตอร์ดีที่สุด โหลดครั้งแรกอาจใช้เวลาราวหนึ่งนาที",
@@ -38,6 +38,7 @@ const TIPS = {
   loop: ["Core loop (optional)", "3 to 5 short steps that repeat, like Explore, Catch, Fight, Grow."],
   cases: ["Something you are proud of", "One idea per section: a system, a shader, a boss, the sound. Its <code>name</code> is the skill it shows, from the <code>SKILL</code> list at the top of games.js. Give it 2 to 4 wins and one clip. Each win is a number, what you did and what it changed, then how. Example: “9. Stopped all nine water surfaces from simulating at once. I patched the engine to freeze waves outside the current room.”"],
   problems: ["A problem you solved (optional)", "What went wrong, why, and what you changed. 3 or 4 sentences. This is the part interviewers ask about."],
+  points: ["What to say about it", "2 or 3 short points: the skill, a title, one or two sentences and a picture."],
   credits: ["Credits", "Teammates, music, sound effects, asset packs, tutorials you built on, AI tools."],
   play: ["Playable build (optional)", "Put the itch.io link in <code>links</code>. Or paste the itch.io embed code here (Edit game, Distribute, Embed) to play it inside the page."],
   award: ["Award or event (optional)", "Award name, event, who gave it, and a link that proves it."],
@@ -46,12 +47,13 @@ const OPTIONAL = ["problems", "clip", "logo", "mascot", "goal", "loop", "play", 
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const solo = g => /solo|คนเดียว/i.test(g.facts?.Team || "");
 const isEmpty = v => !v || (Array.isArray(v) && !v.length);
-const missing = g => Object.keys(TIPS).filter(k =>
+const SMALL = ["line", "cover", "reel", "facts", "points", "credits", "play"];
+const missing = g => Object.keys(TIPS).filter(k => g.big ? k !== "points" : SMALL.includes(k)).filter(k =>
   k === "facts" ? Object.values(g.facts || {}).some(v => !v)
   : k === "team" ? isEmpty(g.team) && !solo(g)
-  : k === "clip" ? g.big && isEmpty(g.clip)
   : k === "play" ? isEmpty(g.play) && isEmpty(g.links)
   : k === "goal" || k === "loop" ? isEmpty(g[k]) && !g.cases?.some(c => c.flow)
+  : k === "points" ? !g.points?.some(p => p[2])
   : isEmpty(g[k]));
 const todo = g => missing(g).filter(k => !OPTIONAL.includes(k));
 const shown = () => games.filter(g => g.id !== "template" && (guide || g.cover));
@@ -61,7 +63,7 @@ const need = (g, k) => missing(g).includes(k) ? tip(`${TIPS[k][0]} <code>${k}</c
 const src = (g, f) => /^https?:/.test(f) ? f : `media/${g.id}/${f}`;
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const list = a => `<ul>${a.map(s => `<li>${s}</li>`).join("")}</ul>`;
-const theme = g => `class="theme ${g.id}" style="--c:${g.color}"`;
+const theme = (g, more = "") => `class="theme ${g.id} ${more}" style="--c:${g.color}"`;
 
 function media(g, { file, poster, caption = "" }, hero) {
   const yt = file.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
@@ -113,16 +115,29 @@ const feature = g => `<article ${theme(g)}><div class="feature">
 const card = g => `<a ${theme(g)} href="#${g.id}"><div class="card"><div class="pic">${picture(g)}</div>
   <h3>${g.title}</h3><p>${g.line}</p></div></a>`;
 
+// The list of small games, or the one that is open in its place
+const more = g => {
+  const rest = shown().filter(x => !x.big);
+  if (!rest.length) return "";
+  if (!g) return `<section id="to-more"><h2>${w("More games")}</h2><div class="cards">${rest.map(card).join("")}</div></section>`;
+  return `<section id="to-more" ${theme(g, "mini")}><a class="pill return" href="#more">← ${w("Back to more games")}</a>
+  <div class="mini-in">${g.reel ? media(g, { file: g.reel, poster: g.cover }, "reel") : `<div class="blank">${need(g, "reel")}${need(g, "cover")}</div>`}
+    <div><h2 tabindex="-1">${name(g)}</h2><p class="lead">${g.line}</p>${need(g, "line")}
+      <p class="small meta">${Object.values(g.facts).filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>${need(g, "facts")}${pills(g.links)}${need(g, "play")}</div></div>
+  <div class="points">${g.points.map(([skill, title, text, pic]) => `<div>${pic ? `<img src="${src(g, pic)}" alt="" loading="lazy">` : ""}<p class="shows">${skill}</p><h3>${title}</h3><p>${text}</p></div>`).join("")}</div>${need(g, "points")}
+  ${g.credits.map(p => `<p class="small">${p}</p>`).join("")}${need(g, "credits")}</section>`;
+};
+
 const skill = k => `<div class="skill"><b>${k.name}</b><div>${k.proof ? `<p>${k.proof}</p>` : ""}${k.pics?.length
   ? `<div class="pics">${k.pics.map(f => media({ id: "skills", title: k.name }, { file: f }, "quiet")).join("")}</div>` : ""}</div></div>`;
 
-function home() {
-  const big = shown().filter(g => g.big), rest = shown().filter(g => !g.big);
+function home(open) {
+  const big = shown().filter(g => g.big);
   const proven = me.skills.filter(k => k.proof || k.pics?.length), plain = me.skills.filter(k => !proven.includes(k));
   return `<header class="hello drip">${nav()}
     <div class="hello-in"><div><h1>${me.role}</h1><p>${me.intro}</p></div>${mascot()}</div></header>
   <main><h2 class="sr" id="to-games">${w("Games")}</h2>${big.map(feature).join("")}
-  ${rest.length ? `<section><h2>${w("More games")}</h2><div class="cards">${rest.map(card).join("")}</div></section>` : ""}
+  ${more(open)}
   <section id="to-skills" class="skills"><h2>${w("What I do")}</h2>${proven.map(skill).join("")}
     ${plain.length ? `<ul class="names">${plain.map(k => `<li>${k.name}</li>`).join("")}</ul>` : ""}
     ${plain.length ? tip("Say more about a skill", "Give it a <code>proof</code> sentence or a picture in <code>pics</code> and it gets its own line. Files go in <code>media/skills/</code>.") : ""}</section>
@@ -166,7 +181,7 @@ function section(g, c) {
 }
 
 function game(g) {
-  const all = shown(), next = all[(all.indexOf(g) + 1) % all.length];
+  const all = shown().filter(x => x.big), next = all[(all.indexOf(g) + 1) % all.length];
   const embed = g.play?.match(/src="([^"]+)"/)?.[1] ?? g.play;
   return `<div ${theme(g)}><header class="deep drip">${nav()}<div class="hero"><div>
       <h1>${name(g)}</h1>
@@ -205,18 +220,20 @@ const bar = () => LOCAL ? `<div class="bar"><span>Only you see this bar.</span><
 
 const onScreen = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }, { threshold: .4 });
 
+const watch = el => { if (!calm.matches) el.querySelectorAll("video").forEach(v => onScreen.observe(v)); };
+
 function show(event) {
   const [id, part] = (location.hash.slice(1) || "home").split("/");
   me = pick(ME); games = pick(GAMES);
   const g = (guide ? games : shown()).find(x => x.id === id);
-  const key = g ? id : id === "guide" && guide ? "guide" : "home";
+  const small = g && !g.big ? g : null;
+  const key = g?.big ? id : id === "guide" && guide ? "guide" : "home";
   if (page.dataset.key !== key || !event) {
     onScreen.disconnect();
-    page.innerHTML = (g ? game(g) : key === "guide" ? checklist() : home()) + bar();
+    page.innerHTML = (g?.big ? game(g) : key === "guide" ? checklist() : home(small)) + bar();
     page.dataset.key = key;
     document.documentElement.lang = lang;
-    document.title = g ? `${g.title} | ${me.name}` : `${me.name} | ${me.role}`;
-    if (!calm.matches) page.querySelectorAll("video").forEach(v => onScreen.observe(v));
+    watch(page);
     page.querySelectorAll(".mascot").forEach(m => ["click", "pointerenter"].forEach(e => m.addEventListener(e, () => hop(m))));
     if (key === "home") hop(page.querySelector(".mascot"));
     page.querySelector("[data-play]")?.addEventListener("click", e => {
@@ -232,8 +249,16 @@ function show(event) {
       scrollTo({ top: y, behavior: "instant" });
     }));
     page.querySelector(".bar button")?.addEventListener("click", () => { guide = !guide; show(); });
+  } else if (key === "home" && page.dataset.open !== (small?.id ?? "")) {
+    const old = document.getElementById("to-more");
+    old.querySelectorAll("video").forEach(v => onScreen.unobserve(v));
+    old.outerHTML = more(small);
+    watch(document.getElementById("to-more"));
+    document.querySelector("#to-more :is(h2[tabindex], .cards a)").focus({ preventScroll: true });
   }
-  const target = document.getElementById(`to-${g ? part : id}`);
+  page.dataset.open = small?.id ?? "";
+  document.title = g ? `${g.title} | ${me.name}` : `${me.name} | ${me.role}`;
+  const target = document.getElementById(`to-${small ? "more" : g ? part : id}`);
   if (target) target.scrollIntoView(); else if (event) scrollTo(0, 0);
 }
 

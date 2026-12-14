@@ -91,7 +91,7 @@ const GAMES = [
         "ระบบเสียง รวมถึงการวางและ mix เสียงในเกม"),
     ],
     team: [
-      t("The theme and feel of the game, from my co game designer", "Theme และ feel ของเกม โดย co game designer"),
+      t("Co-design", "ร่วมออกแบบเกม"),
       t("Character design and animation", "ออกแบบตัวละครและ animation"),
       t("Environment art, level design and most of the map building", "งานภาพฉาก ออกแบบด่าน และสร้าง map ส่วนใหญ่"),
       t("Interface art, story comic and end credits", "งานภาพ UI, comic เล่าเรื่อง และ end credits"),
@@ -278,14 +278,14 @@ for (int i = 0; i < count; i++)
     ],
     // The empty "" at the end is their contact link. Put it in when they give you one, like "https://their-portfolio"
     people: [
-      ["Rungratsamee Faengchai", t("Co game designer (theme and feel), UX/UI design", "Co game designer (theme และ feel) ออกแบบ UX/UI"), ""],
+      ["Rungratsamee Faengchai", t("Co-designer", "Co-designer"), ""],
       ["Nattaya Sriwattanapong", t("Character design and animation", "ออกแบบตัวละครและ animation"), ""],
       ["Keerati Koonprayoonsawad", t("Environment art and level design", "งานภาพฉากและออกแบบด่าน"), ""],
       ["Peerapat Keatisuda", t("UX/UI design and map building", "ออกแบบ UX/UI และสร้าง map"), ""],
     ],
     credits: [
-      t("My four teammates made all the art and animation, and they helped me design the game too. Its theme and feel come mostly from my co game designer.",
-        "งานภาพและ animation ทั้งหมดเป็นฝีมือของเพื่อนร่วมทีมทั้งสี่คน ซึ่งช่วยกันออกแบบเกมนี้ด้วย ส่วน theme และ feel ของเกมมาจาก co game designer เป็นหลัก"),
+      t("My four teammates made all the art and animation, and they helped me design the game too.",
+        "งานภาพและ animation ทั้งหมดเป็นฝีมือของเพื่อนร่วมทีมทั้งสี่คน ซึ่งช่วยกันออกแบบเกมนี้ด้วย"),
       t("Music by camiidae. Sound effects are third-party clips, not my recordings.",
         "เพลงโดย camiidae ส่วน sound effect เป็นคลิปของผู้อื่น ไม่ได้บันทึกเอง"),
       t("The player controller started from TarodevController by Matthew Spencer (MIT licence) and was extended with swimming, climbing, dashing, charging and the tongue.",

@@ -7,6 +7,16 @@
 
 const t = (en, th) => ({ en, th });
 
+// The skill each section shows. Every game picks from this list, in this order, so the buttons always match.
+const SKILL = {
+  design: t("Game design", "ออกแบบเกม"),
+  decisions: t("Design decisions", "เหตุผลในการออกแบบ"),
+  ui: t("UI and UX", "UI และ UX"),
+  feedback: t("Feedback", "Feedback"),
+  programming: t("Programming", "เขียนโปรแกรม"),
+  techart: t("Tech art and sound", "Technical art และเสียง"),
+};
+
 const ME = {
   name: "WHATCHA! Games",
   role: t("Game designer and programmer", "นักออกแบบเกมและ programmer"),
@@ -68,7 +78,7 @@ const GAMES = [
       text: t("Fribbles was one of 20 student games chosen from across Asia. They were shown at gamescom asia x Thailand Game Show 2026, and the Thai Game Association gave out the awards.",
         "Fribbles เป็นหนึ่งใน 20 เกมฝีมือนักศึกษาที่ได้รับคัดเลือกจากทั่วเอเชีย ทุกเกมได้จัดแสดงในงาน gamescom asia x Thailand Game Show 2026 และสมาคมอุตสาหกรรมซอฟต์แวร์เกมไทย (TGA) เป็นผู้มอบรางวัล"),
       image: "award.jpg",
-      link: "",
+      link: "https://itch.io/c/8506651/asia-game-talent-showcase-2026-agts-2026",
       linkText: t("See the results", "ดูผลรางวัล"),
     },
     facts: {
@@ -77,6 +87,7 @@ const GAMES = [
       Team: t("Five students", "นักศึกษาห้าคน"),
       Time: t("February to November 2026, in development", "กุมภาพันธ์ถึงพฤศจิกายน 2026 กำลังพัฒนา"),
       "Made with": "Unity 6, C#, URP 2D, Shader Graph, HLSL",
+      "Plays on": t("PC with mouse and keyboard or a controller, right in the browser", "PC ใช้ mouse กับ keyboard หรือ controller เล่นใน browser ได้เลย"),
     },
     owned: [
       t("The design of the tutorial, both bosses, and the energy, combat and growth systems",
@@ -101,7 +112,7 @@ const GAMES = [
     cases: [
       {
         id: "design",
-        name: t("Game design", "ออกแบบเกม"),
+        name: SKILL.design,
         title: t("Growing up is the skill tree", "การเติบโตคือ skill tree"),
         look: "plain",
         intro: t("Our design document came down to three rules: growth is the gameplay, you are small in a big world, and the environment is the puzzle.",
@@ -141,7 +152,7 @@ const GAMES = [
       },
       {
         id: "tutorial",
-        name: t("Tutorial", "Tutorial"),
+        name: SKILL.decisions,
         title: t("The tutorial gives you a reason first", "Tutorial ที่ให้เหตุผลก่อน"),
         look: "mid",
         intro: t("Each room starts with a problem the tadpole has. The button comes after you already want to press it.",
@@ -161,7 +172,7 @@ const GAMES = [
       },
       {
         id: "boss",
-        name: t("Boss", "Boss"),
+        name: SKILL.decisions,
         title: t("One boss, four versions", "Boss หนึ่งตัว สี่ version"),
         look: "deep",
         intro: t("The diving beetle is the first boss, so it has to teach how bosses work. It took a few tries.",
@@ -179,7 +190,7 @@ const GAMES = [
       },
       {
         id: "feedback",
-        name: t("Feedback", "Feedback"),
+        name: SKILL.feedback,
         title: t("What the show changed", "สิ่งที่เปลี่ยนไปหลังจัดแสดง"),
         look: "plain",
         intro: t("In every playtest the complaint was the controls. About a week after the show, a new build fixed that and three more things.",
@@ -197,7 +208,7 @@ const GAMES = [
       },
       {
         id: "first-version",
-        name: t("First version", "Version แรก"),
+        name: SKILL.feedback,
         title: t("Built again from the ground up", "สร้างใหม่ตั้งแต่ศูนย์"),
         look: "light",
         intro: t("The first demo was ready in April 2026, and in July we started over. It plays much the same, but it feels like a different game. My teammates redrew the world while I rebuilt the movement, the combat and the tutorial.",
@@ -217,7 +228,7 @@ const GAMES = [
       },
       {
         id: "programming",
-        name: t("Programming", "เขียนโปรแกรม"),
+        name: SKILL.programming,
         title: t("One controller plays as four animals", "Controller เดียว เล่นได้สี่ร่าง"),
         look: "deep",
         wins: [
@@ -241,7 +252,7 @@ const GAMES = [
       },
       {
         id: "tech-art",
-        name: t("Tech art and sound", "Technical art และเสียง"),
+        name: SKILL.techart,
         title: t("Plants, water and sound", "ต้นไม้ น้ำ และเสียง"),
         look: "mid",
         wins: [
@@ -278,7 +289,7 @@ for (int i = 0; i < count; i++)
     ],
     // The empty "" at the end is their contact link. Put it in when they give you one, like "https://their-portfolio"
     people: [
-      ["Rungratsamee Faengchai", t("Co-designer", "Co-designer"), ""],
+      ["Rungratsamee Faengchai", t("Co-designer, lead UX/UI designer", "Co-designer และหัวหน้าทีม UX/UI"), ""],
       ["Nattaya Sriwattanapong", t("Character design and animation", "ออกแบบตัวละครและ animation"), ""],
       ["Keerati Koonprayoonsawad", t("Environment art and level design", "งานภาพฉากและออกแบบด่าน"), ""],
       ["Peerapat Keatisuda", t("UX/UI design and map building", "ออกแบบ UX/UI และสร้าง map"), ""],
@@ -325,25 +336,179 @@ for (int i = 0; i < count; i++)
     id: "bake-it",
     title: "Bake it!",
     big: true,
-    color: "#d9772b",
-    line: t("A bakery management game: read the order, bake it, survive the day.",
-      "เกมบริหารร้านเบเกอรี อ่าน order อบขนม แล้วเอาตัวรอดให้ครบวัน"),
-    job: t("", ""),
-    logo: "",
-    mascot: "",
-    cover: "",
-    clip: "",
-    reel: "",
+    color: "#c17a55",
+    line: t("A bakery that gets busier every day. Read the orders, bake fast, and keep people smiling until closing time.",
+      "ร้านเบเกอรีที่วุ่นขึ้นทุกวัน อ่าน order อบให้ทัน แล้วทำให้ลูกค้ายิ้มได้จนปิดร้าน"),
+    job: t("I designed and built the whole game: systems, code, UI and UX.", "ออกแบบและสร้างเกมนี้คนเดียวทั้งเกม ทั้งระบบ, code, UI และ UX"),
+    logo: "logo.webp",
+    mascot: "cake.png",
+    cover: "cover.jpg",
+    clip: "clip-rush.mp4",
+    reel: "reel.mp4",
     play: "",
-    links: [],
-    facts: { Role: t("Solo designer and programmer", "ออกแบบและเขียนโปรแกรมคนเดียว"), Team: t("Solo", "ทำคนเดียว"), Time: t("August to September 2025", "สิงหาคมถึงกันยายน 2025"), "Made with": "Unity 6" },
-    owned: [t("Customers, seating and orders", "ลูกค้า ที่นั่ง และ order"), t("Recipes, cooking and ingredient storage", "สูตร การทำขนม และการเก็บวัตถุดิบ"), t("Day progression", "ความคืบหน้าในแต่ละวัน"), t("A tutorial for first-time players", "Tutorial สำหรับผู้เล่นใหม่")],
+    links: [[t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/bake-it"]],
+    facts: {
+      Role: t("Game design, programming, UI and UX", "ออกแบบเกม, programming, UI และ UX"),
+      Team: t("Solo school project", "ทำคนเดียว เป็น project วิชาเรียน"),
+      Time: t("August to September 2025, updated July 2026", "สิงหาคมถึงกันยายน 2025 และ update กรกฎาคม 2026"),
+      "Made with": "Unity 6, C#, Illustrator",
+      "Plays on": t("Computer or phone, right in the browser", "Computer หรือมือถือ เล่นใน browser ได้เลย"),
+    },
+    owned: [
+      t("The design: customers, recipes, prices and a week that gets harder", "ออกแบบเกม: ลูกค้า สูตรขนม ราคา และหนึ่งสัปดาห์ที่ยากขึ้นเรื่อย ๆ"),
+      t("All 20 scripts, about 2,900 lines of C#", "Script ทั้งหมด 20 ไฟล์ เป็น C# ราว 2,900 บรรทัด"),
+      t("The UI and UX, from the order bubbles to the recipe tooltip", "UI และ UX ตั้งแต่ bubble ของ order ไปจนถึง tooltip บอกสูตร"),
+      t("The café layout, and what gets added to it each day", "การจัดร้าน และของที่เพิ่มเข้ามาในแต่ละวัน"),
+    ],
     team: [],
     goal: t("", ""),
     loop: [],
-    cases: [],
+    cases: [
+      {
+        id: "rush",
+        name: SKILL.design,
+        title: t("Every day has a rush hour", "ทุกวันมีช่วงเร่งด่วน"),
+        look: "plain",
+        intro: t("The fun is in the moment when four people want cake and you are out of flour. So each day starts calm, gets crowded fast, then slows down before closing.",
+          "ความสนุกอยู่ตรงตอนที่ลูกค้าสี่คนอยากได้เค้กพร้อมกันแล้วแป้งดันหมด แต่ละวันจึงเริ่มแบบสบาย ๆ แน่นขึ้นอย่างเร็ว แล้วค่อยผ่อนลงก่อนปิดร้าน"),
+        flow: {
+          title: t("How one order goes", "หนึ่ง order เป็นอย่างไร"),
+          steps: [
+            { do: t("A customer walks in with an order", "ลูกค้าเดินเข้ามาพร้อม order") },
+            { ask: t("Got the ingredients?", "มีวัตถุดิบไหม?"), no: t("Buy more and wait for the delivery", "สั่งเพิ่ม แล้วรอของมาส่ง") },
+            { do: t("Bake it in a free tray slot", "อบในถาดช่องที่ว่าง") },
+            { ask: t("Still waiting?", "ลูกค้ายังรออยู่ไหม?"), no: t("They leave, and the money goes with them", "ลูกค้ากลับไป พร้อมกับเงิน") },
+            { do: t("Tap their bubble to serve and get paid", "กดที่ bubble เพื่อเสิร์ฟและรับเงิน") },
+            { end: t("Reach the day's profit goal", "ทำกำไรให้ถึงเป้าของวัน") },
+          ],
+          back: t("The next customer is already on the way", "ลูกค้าคนต่อไปกำลังมาแล้ว"),
+          note: t("Hit the goal and the next day opens. Miss it and you try the same day again.", "ถึงเป้าก็ได้ไปวันต่อไป ไม่ถึงก็ลองวันเดิมอีกครั้ง"),
+        },
+        wins: [
+          [t("2×", "2 เท่า"), t("Doubled the crowd right after opening", "เพิ่มลูกค้าเป็นสองเท่าหลังเปิดร้านไม่นาน"), t("Customers start coming every 2.5 seconds instead of 5. If there is no room, the next one holds off and tries again, so it gets busy but never jams.",
+            "จากที่ลูกค้ามาทุก 5 วินาทีกลายเป็นทุก 2.5 วินาที ถ้าร้านเต็ม คนต่อไปจะรอแล้วลองใหม่ ร้านจึงแน่นแต่ไม่ค้าง")],
+          [t("Early", "ก่อน"), t("Let you bake before anyone asks", "อบเผื่อไว้ก่อนได้โดยไม่ต้องรอ order"), t("The quiet minutes are for guessing what people will want and filling the shelf before the crowd arrives.",
+            "ช่วงที่ร้านเงียบจึงเป็นเวลาเดาว่าลูกค้าจะอยากได้อะไร แล้วเตรียมขนมไว้ก่อนคนจะแน่น")],
+          [t("17 sec", "17 วิ"), t("Made restocking a decision", "ทำให้การ restock เป็นเรื่องที่ต้องคิด"), t("One ingredient takes 4.5 seconds to arrive and fifteen take 17. A big order is faster per item, but you can't order again until it lands.",
+            "วัตถุดิบหนึ่งชิ้นใช้เวลา 4.5 วินาที ส่วนสิบห้าชิ้นใช้ 17 วินาที สั่งทีละมาก ๆ จึงคุ้มกว่า แต่ระหว่างรอจะสั่งเพิ่มไม่ได้")],
+        ],
+        bars: {
+          title: t("Seconds between customers", "ลูกค้ามาทุกกี่วินาที"),
+          max: 7.5,
+          items: [[t("Opening", "เปิดร้าน"), 5], [t("Rush", "ช่วงเร่งด่วน"), 2.5], [t("Midday", "ช่วงกลางวัน"), 4], [t("Closing", "ก่อนปิดร้าน"), 7.5]],
+          note: t("A shorter bar means a busier café. The four parts are counted in customers, so Monday's 7 and Friday's 22 follow the same shape.",
+            "แถบยิ่งสั้นร้านยิ่งแน่น สี่ช่วงนี้แบ่งตามจำนวนลูกค้า วันจันทร์ที่มี 7 คนกับวันศุกร์ที่มี 22 คนจึงมีจังหวะแบบเดียวกัน"),
+        },
+      },
+      {
+        id: "week",
+        name: SKILL.design,
+        title: t("The café grows with you", "ร้านโตไปพร้อมกับผู้เล่น"),
+        look: "mid",
+        intro: t("Every day brings a new menu. Every other day brings another table, so there is more café to look after just as you get good at it.",
+          "ทุกวันมีเมนูใหม่ และวันเว้นวันจะมีโต๊ะเพิ่ม พอเริ่มเก่งขึ้นก็มีร้านที่ใหญ่ขึ้นให้ดูแล"),
+        gallery: [
+          ["day-monday.jpg", t("Monday", "วันจันทร์"), t("7 customers, one table, two tray slots. Goal: $160.", "ลูกค้า 7 คน โต๊ะเดียว ถาดสองช่อง เป้า $160")],
+          ["day-wednesday.jpg", t("Wednesday", "วันพุธ"), t("14 customers, two tables, three tray slots. Goal: $420.", "ลูกค้า 14 คน สองโต๊ะ ถาดสามช่อง เป้า $420")],
+          ["day-friday.jpg", t("Friday", "วันศุกร์"), t("22 customers, three tables, four tray slots. Goal: $1,000.", "ลูกค้า 22 คน สามโต๊ะ ถาดสี่ช่อง เป้า $1,000")],
+          ["day-sunset.jpg", t("Closing time", "ใกล้ปิดร้าน"), t("The sky changes as the day goes and the music changes halfway, so you can feel how late it is.", "สีท้องฟ้าเปลี่ยนไปตามเวลา และเพลงเปลี่ยนตอนครึ่งวัน จึงรู้สึกได้ว่าเย็นแค่ไหนแล้ว")],
+        ],
+      },
+      {
+        id: "customers",
+        name: SKILL.decisions,
+        title: t("Six kinds of hungry", "ความหิวหกแบบ"),
+        look: "light",
+        intro: t("A customer's personality decides how long they wait, how well they pay, and what they do when you run out.",
+          "นิสัยของลูกค้าเป็นตัวกำหนดว่าจะรอนานแค่ไหน จ่ายดีแค่ไหน และทำอย่างไรเมื่อของหมด"),
+        gallery: [
+          ["mood-love.jpg", t("Their favourite", "ของโปรด"), t("They pay 50% more.", "จ่ายเพิ่ม 50%")],
+          ["mood-star.jpg", t("Right the first time", "ได้ตามที่สั่งตั้งแต่แรก"), t("They pay 20% more.", "จ่ายเพิ่ม 20%")],
+          ["mood-sad.jpg", t("Sold out", "ของหมด"), t("Some pick something else. Some go home.", "บางคนเปลี่ยนไปสั่งอย่างอื่น บางคนกลับบ้าน")],
+          ["mood-angry.jpg", t("Picky", "Picky"), t("This one, or nothing. They leave at once.", "ต้องเป็นอันนี้เท่านั้น ไม่มีก็กลับทันที")],
+        ],
+        wins: [
+          ["6", t("Wrote six personalities with their own rules", "สร้างนิสัยลูกค้าหกแบบที่มีกฎของตัวเอง"), t("Cheerful ones wait longer, generous ones tip, and big stomachs order three things instead of two.",
+            "Cheerful รอนานกว่าคนอื่น Generous ให้ tip ส่วน Big stomach สั่งสามอย่างแทนที่จะเป็นสอง")],
+          ["?", t("Kept the orders a surprise", "ทำให้เดา order ไม่ได้ทั้งหมด"), t("I picked who comes in each day, so the difficulty stays fair. What they order is random, with their favourite always in there when it is on the menu.",
+            "ลูกค้าที่จะมาในแต่ละวันถูกเลือกไว้แล้ว ความยากจึงไม่แกว่ง แต่สิ่งที่สั่งเป็นแบบ random โดยมีของโปรดรวมอยู่ด้วยเสมอถ้าวันนั้นมีขาย")],
+        ],
+        bars: {
+          title: t("How many seconds they wait", "รอได้กี่วินาที"),
+          max: 19.5,
+          items: [[t("Impatient", "Impatient"), 10.5], [t("Neutral", "Neutral"), 15], [t("Cheerful", "Cheerful"), 18], [t("Big stomach", "Big stomach"), 19.5]],
+          note: t("Picky and generous customers wait the normal 15. The clock starts again for each thing they order.",
+            "Picky และ Generous รอ 15 วินาทีเท่าปกติ และเริ่มนับใหม่ทุกครั้งที่สั่งชิ้นต่อไป"),
+        },
+      },
+      {
+        id: "ui",
+        name: SKILL.ui,
+        title: t("Everything is in the bubble", "ทุกอย่างอยู่ใน bubble"),
+        look: "deep",
+        wins: [
+          [t("3 in 1", "3 ใน 1"), t("Made one bubble the order, the timer and the button", "ให้ bubble เดียวเป็นทั้ง order ตัวจับเวลา และปุ่ม"), t("You see what they want, the edge shows how long they will wait, and you tap the same spot to serve.",
+            "เห็นว่าลูกค้าอยากได้อะไร ขอบ bubble บอกว่าจะรออีกนานแค่ไหน แล้วกดตรงนั้นเพื่อเสิร์ฟได้เลย")],
+          ["1", t("Kept baking, serving and restocking on one screen", "อบ เสิร์ฟ และ restock ได้ในหน้าจอเดียว"), t("There are no windows to open in the middle of a rush, so your eyes stay on the customers.",
+            "ไม่ต้องเปิดหน้าต่างไหนตอนที่ร้านกำลังแน่น จึงมองลูกค้าได้ตลอด")],
+          [t("Tap", "แตะ"), t("Made it work on phones too", "เล่นบนมือถือได้ด้วย"), t("Every action is a single tap. Nothing needs a keyboard or a drag, so a finger can do everything a mouse can.",
+            "ทุกอย่างทำได้ด้วยการแตะครั้งเดียว ไม่ต้องใช้ keyboard และไม่ต้องลาก นิ้วจึงทำได้ทุกอย่างที่ mouse ทำได้")],
+          ["4", t("Gave each feeling its own movement", "ให้แต่ละอารมณ์ขยับไม่เหมือนกัน"), t("Hearts float up, stars shake, anger pulses and broken hearts sink. You can tell how it is going from the corner of your eye.",
+            "หัวใจลอยขึ้น ดาวสั่น ความโกรธเต้นเป็นจังหวะ และหัวใจที่แตกจะจมลง แค่เหลือบมองก็รู้ว่าร้านเป็นอย่างไร")],
+        ],
+        media: [{ file: "still-ui.jpg", caption: t("Friday, with the whole UI on screen. I drew it in Illustrator to look like wood, stitching and baking trays.",
+          "วันศุกร์กับ UI ทั้งหมดบนหน้าจอ วาดใน Illustrator ให้ดูเหมือนไม้ รอยเย็บ และถาดอบขนม") }],
+      },
+      {
+        id: "feedback",
+        name: SKILL.feedback,
+        title: t("Then I watched my friends play", "แล้วก็ได้ดูเพื่อน ๆ เล่น"),
+        look: "plain",
+        intro: t("The first version had no tutorial. It turns out \"just figure it out\" is not a game design philosophy, so in July 2026 I went back and fixed the parts that confused people.",
+          "Version แรกไม่มี tutorial แล้วก็ได้รู้ว่า “เดี๋ยวก็เข้าใจเอง” ไม่ใช่หลักการออกแบบเกม เดือนกรกฎาคม 2026 จึงกลับมาแก้จุดที่ทำให้คนเล่นงง"),
+        versus: [
+          [t("The first minute", "นาทีแรก"), { file: "first-open.mp4", poster: "first-open.jpg" }, { file: "clip-tutorial.mp4", poster: "still-tutorial.jpg" },
+            t("Monday used to start with no explanation. Now there is a Sunday first, where three very patient customers teach you to bake, serve and restock, one thing at a time.",
+              "แต่ก่อนเริ่มวันจันทร์เลยโดยไม่อธิบายอะไร ตอนนี้มีวันอาทิตย์มาก่อน ลูกค้าใจเย็นสามคนจะค่อย ๆ สอนอบ เสิร์ฟ และ restock ทีละอย่าง")],
+          [t("Tapping too early", "กดเร็วไป"), { file: "first-tap.mp4", poster: "first-tap.jpg" }, { file: "clip-tap.mp4", poster: "still-tap.jpg" },
+            t("One wrong tap could lose you a customer. Now the first tap only wiggles the bubble as a warning. You have to tap again to mean it.",
+              "แต่ก่อนกดพลาดครั้งเดียวก็เสียลูกค้าได้ ตอนนี้กดครั้งแรก bubble จะแค่สั่นเตือน ต้องกดซ้ำถึงจะนับว่าตั้งใจ")],
+          [t("Planning ahead", "วางแผนล่วงหน้า"), { file: "first-stock.mp4", poster: "first-stock.jpg" }, { file: "clip-stock.mp4", poster: "still-stock.jpg" },
+            t("You had to remember how much each recipe needs and guess when the delivery would come. Now the menu shows the amounts and the delivery shows its time.",
+              "แต่ก่อนต้องจำเองว่าแต่ละสูตรใช้อะไรเท่าไร และต้องเดาว่าของจะมาส่งเมื่อไร ตอนนี้เมนูบอกจำนวน และการส่งของบอกเวลา")],
+        ],
+      },
+      {
+        id: "programming",
+        name: SKILL.programming,
+        title: t("Twenty scripts run the whole café", "Script 20 ไฟล์ดูแลทั้งร้าน"),
+        look: "deep",
+        wins: [
+          ["6", t("Built the whole week from six data files", "สร้างทั้งสัปดาห์จาก data file หกไฟล์"), t("Each day lists its customers, menu, starting stock, trays, tables and goal. One function reads the list and sets up the café, so a new day needs no new code.",
+            "แต่ละวันเก็บรายชื่อลูกค้า เมนู ของตั้งต้น ถาด โต๊ะ และเป้ากำไรไว้ function เดียวอ่านแล้วจัดร้านให้ จึงเพิ่มวันใหม่ได้โดยไม่ต้องเขียน code เพิ่ม")],
+          ["39", t("Ran 39 customers on one script", "ใช้ script เดียวกับลูกค้า 39 คน"), t("A customer is a small file with a model, a favourite and a personality. The script reads it to decide what they order, how long they wait and how they leave.",
+            "ลูกค้าหนึ่งคนคือไฟล์เล็ก ๆ ที่บอก model ของโปรด และนิสัย แล้ว script จะอ่านเพื่อกำหนดว่าจะสั่งอะไร รอนานแค่ไหน และกลับไปแบบไหน")],
+        ],
+        code: {
+          text: `public float GetEstimatedRestockTime(int itemCount)
+{
+  if (itemCount <= 0) return 0f;
+
+  float speedMultiplier = Mathf.Max(1f - (0.2f * (itemCount - 1)), 0.4f);
+  return (restockDelayPerIngredient * itemCount * speedMultiplier) + 2f;
+}`,
+          caption: t("From StorageManager.cs. This is the rule that makes big orders faster per item. The delivery and the time on screen both use it, so they always agree.",
+            "จาก StorageManager.cs นี่คือกฎที่ทำให้สั่งทีละมาก ๆ แล้วคุ้มกว่า ทั้งการส่งของและเวลาบนหน้าจอใช้ function เดียวกัน ตัวเลขจึงตรงกันเสมอ"),
+        },
+      },
+    ],
     problems: [],
-    credits: [],
+    credits: [
+      t("3D characters by Kenney. Bakery and café models by KayKit (Kay Lousberg).", "ตัวละคร 3D โดย Kenney ส่วน model ขนมและร้านโดย KayKit (Kay Lousberg)"),
+      t("Fonts: Kenney Future Narrow and Riffic Free.", "Font: Kenney Future Narrow และ Riffic Free"),
+      t("Also used: DOTween, Quick Outline, Gradient Skybox, and particles from Lana Studio's Hyper Casual FX.",
+        "ใช้ DOTween, Quick Outline, Gradient Skybox และ particle จาก Hyper Casual FX ของ Lana Studio"),
+    ],
   },
   {
     id: "last-minutes",
@@ -451,7 +616,7 @@ for (int i = 0; i < count; i++)
     loop: [],              // [t("Explore", ""), t("Fight", "")]
     cases: [
       // {
-      //   id: "programming", name: t("Programming", ""), title: t("The idea in five or six words", ""),
+      //   id: "programming", name: SKILL.programming, title: t("The idea in five or six words", ""),
       //   look: "deep",     // the background: "deep", "light", "mid" or "plain"
       //   wins: [
       //     ["9", t("What you did and what it changed", ""), t("How you did it, in one or two sentences.", "")],

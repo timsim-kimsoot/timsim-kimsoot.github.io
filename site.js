@@ -15,7 +15,7 @@ const TH = {
   "Design goal": "เป้าหมายการออกแบบ", "Core loop": "วงจรการเล่นหลัก", "Problems worth explaining": "ปัญหาที่น่าเล่าให้ฟัง", "A problem worth explaining": "ปัญหาที่น่าเล่าให้ฟัง",
   "Credits": "Credits", "All games": "เกมทั้งหมด", "Next": "ถัดไป", "See the results": "ดูผลรางวัล", "Trophy": "ถ้วยรางวัล", "gameplay, no sound": "วิดีโอ gameplay ไม่มีเสียง",
   "Yes": "ใช่", "No": "ไม่", "First version": "Version แรก", "Now": "ตอนนี้",
-  "Role": "หน้าที่", "Team": "ทีม", "Time": "ระยะเวลา", "Made with": "สร้างด้วย", "Make the cheese jump": "ให้ชีสกระโดด", "Make the character jump": "ให้ตัวละครกระโดด",
+  "Role": "หน้าที่", "Team": "ทีม", "Time": "ระยะเวลา", "Made with": "สร้างด้วย", "Plays on": "เล่นบน", "Make the cheese jump": "ให้ชีสกระโดด", "Make the character jump": "ให้ตัวละครกระโดด",
 };
 const w = s => lang === "th" ? TH[s] ?? s : s;
 const pick = v => Array.isArray(v) ? v.map(pick) : v && typeof v === "object"
@@ -36,13 +36,13 @@ const TIPS = {
   mascot: ["Character (optional)", "A transparent PNG of one character. It stands on the splash instead of the cheese."],
   goal: ["Design goal (optional)", "What should the player feel, or keep deciding? One or two sentences."],
   loop: ["Core loop (optional)", "3 to 5 short steps that repeat, like Explore, Catch, Fight, Grow."],
-  cases: ["Something you are proud of", "One idea per section: a system, a shader, a boss, the sound. Give it 2 to 4 wins and one clip. Each win is a number, what you did and what it changed, then how. Example: “9. Stopped all nine water surfaces from simulating at once. I patched the engine to freeze waves outside the current room.”"],
-  problems: ["A problem you solved", "What went wrong, why, and what you changed. 3 or 4 sentences. This is the part interviewers ask about."],
+  cases: ["Something you are proud of", "One idea per section: a system, a shader, a boss, the sound. Its <code>name</code> is the skill it shows, from the <code>SKILL</code> list at the top of games.js. Give it 2 to 4 wins and one clip. Each win is a number, what you did and what it changed, then how. Example: “9. Stopped all nine water surfaces from simulating at once. I patched the engine to freeze waves outside the current room.”"],
+  problems: ["A problem you solved (optional)", "What went wrong, why, and what you changed. 3 or 4 sentences. This is the part interviewers ask about."],
   credits: ["Credits", "Teammates, music, sound effects, asset packs, tutorials you built on, AI tools."],
   play: ["Playable build (optional)", "Put the itch.io link in <code>links</code>. Or paste the itch.io embed code here (Edit game, Distribute, Embed) to play it inside the page."],
   award: ["Award or event (optional)", "Award name, event, who gave it, and a link that proves it."],
 };
-const OPTIONAL = ["clip", "logo", "mascot", "goal", "loop", "play", "award"];
+const OPTIONAL = ["problems", "clip", "logo", "mascot", "goal", "loop", "play", "award"];
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const solo = g => /solo|คนเดียว/i.test(g.facts?.Team || "");
 const isEmpty = v => !v || (Array.isArray(v) && !v.length);
@@ -161,7 +161,7 @@ function section(g, c) {
   const gallery = c.gallery ? `<div class="grow">${c.gallery.map(([f, t, p]) =>
     `<figure><img src="${src(g, f)}" alt="${t}" loading="lazy"><h3>${t}</h3><p>${p}</p></figure>`).join("")}</div>` : "";
   const words = wins + (c.changes ? changes(c.changes) : "");
-  return `<section id="to-${c.id}" class="${c.look || "plain"}"><h2>${c.title}</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ""}${gallery}${c.flow ? flow(c.flow) : ""}${c.versus ? versus(g, c.versus) : ""}
+  return `<section id="to-${c.id}" class="${c.look || "plain"}"><p class="shows">${c.name}</p><h2>${c.title}</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ""}${gallery}${c.flow ? flow(c.flow) : ""}${c.versus ? versus(g, c.versus) : ""}
     ${words || aside ? `<div class="case${c.gallery ? " far" : ""}${c.changes ? " wide" : ""}${words && aside ? "" : " alone"}">${c.mediaFirst ? aside + words : words + aside}</div>` : ""}${pills(c.links)}</section>`;
 }
 
@@ -172,7 +172,7 @@ function game(g) {
       <h1>${name(g)}</h1>
       ${g.award ? `<p class="prize">${g.award.title}, ${g.award.event}</p>` : ""}
       <p>${g.line}</p>${need(g, "line")}${g.job ? `<p class="small">${g.job}</p>` : need(g, "job")}
-      ${g.cases?.length > 1 ? `<nav aria-label="${w("On this page")}">${g.cases.map(c => `<a href="#${g.id}/${c.id}">${c.name}</a>`).join("")}</nav>` : ""}
+      ${g.cases?.length > 1 ? `<nav aria-label="${w("On this page")}">${g.cases.filter((c, i, all) => all.findIndex(x => x.name === c.name) === i).map(c => `<a href="#${g.id}/${c.id}">${c.name}</a>`).join("")}</nav>` : ""}
       ${pills(g.links)}</div>
     ${g.reel ? media(g, { file: g.reel, poster: g.poster || g.cover }, "reel") : `<div class="blank">${need(g, "reel")}${need(g, "cover")}</div>`}</div></header>
   <main>
@@ -185,12 +185,11 @@ function game(g) {
   ${g.goal || g.loop?.length ? `<section class="mid"><div class="own flat"><div>${g.goal ? `<h2>${w("Design goal")}</h2><p>${g.goal}</p>` : need(g, "goal")}</div>
     <div>${g.loop?.length ? `<h2>${w("Core loop")}</h2><ol class="loop">${g.loop.map(s => `<li>${s}</li>`).join("")}</ol>` : need(g, "loop")}</div></div></section>` : ""}
   ${(g.cases || []).map(c => section(g, c)).join("")}${guide && !g.cases?.length ? `<section class="deep">${need(g, "cases")}</section>` : ""}
-  ${g.problems?.length ? `<section class="deep"><h2>${w(g.problems.length > 1 ? "Problems worth explaining" : "A problem worth explaining")}</h2><div class="fix">${g.problems.map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join("")}</div></section>`
-    : guide ? `<section>${need(g, "problems")}</section>` : ""}
+  ${g.problems?.length ? `<section class="deep"><h2>${w(g.problems.length > 1 ? "Problems worth explaining" : "A problem worth explaining")}</h2><div class="fix">${g.problems.map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join("")}</div></section>` : ""}
   ${g.credits?.length ? `<section><h2>${w("Credits")}</h2>${g.people?.length ? `<ul class="people">${g.people.map(([n, r, u]) =>
     `<li><h3>${n}</h3><p>${r}</p>${u ? `<a href="${u}" aria-label="${w("Contact")}: ${n}">${w("Contact")}</a>` : ""}</li>`).join("")}</ul>` : ""}<div class="split">${g.credits.map(p => `<p>${p}</p>`).join("")}</div></section>` : guide ? `<section>${need(g, "credits")}</section>` : ""}
-  ${guide && missing(g).some(k => OPTIONAL.includes(k)) ? `<section class="extras">${["logo", "mascot", "play", "award", ...(g.goal || g.loop?.length ? [] : ["goal", "loop"]), "clip"].map(k => need(g, k)).join("")}</section>` : ""}
-  <section class="end light rise">${g.award ? "" : mascot(g)}<a href="#games">${w("All games")}</a>${next !== g ? `<a href="#${next.id}">${w("Next")}: ${next.title}</a>` : ""}</section></main></div>`;
+  ${guide && missing(g).some(k => OPTIONAL.includes(k)) ? `<section class="extras">${["problems", "logo", "mascot", "play", "award", ...(g.goal || g.loop?.length ? [] : ["goal", "loop"]), "clip"].map(k => need(g, k)).join("")}</section>` : ""}
+  <section class="end light rise">${mascot(g)}<a href="#games">${w("All games")}</a>${next !== g ? `<a href="#${next.id}">${w("Next")}: ${next.title}</a>` : ""}</section></main></div>`;
 }
 
 const checklist = () => `<header class="hello drip">${nav()}</header><main><section class="check"><h1>What to put in</h1>

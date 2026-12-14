@@ -8,7 +8,7 @@ let lang = new URLSearchParams(location.search).get("lang") || navigator.languag
 lang = lang.startsWith("th") ? "th" : "en";
 const TH = {
   "Contact": "ติดต่อ", "Say hello": "ทักทายกันได้", "Résumé": "Resume",
-  "Games": "เกม", "Skills": "ทักษะ", "More games": "เกมอื่น ๆ", "Back to more games": "กลับไปดูเกมอื่น ๆ", "See how I made it": "ดูเบื้องหลังการทำ",
+  "Games": "เกม", "Skills": "ทักษะ", "More games": "เกมอื่น ๆ", "Back to more games": "กลับไปดูเกมอื่น ๆ", "Roblox games": "เกม Roblox", "See how I made it": "ดูเบื้องหลังการทำ",
   "What I do": "ทำอะไรได้บ้าง", "On this page": "ในหน้านี้",
   "What I owned": "ส่วนที่รับผิดชอบ", "What my teammates made": "ส่วนที่เพื่อนร่วมทีมทำ", "Play it": "ลองเล่น", "Start": "เริ่ม",
   "Best on a computer. The first load can take a minute.": "เล่นบนคอมพิวเตอร์ดีที่สุด โหลดครั้งแรกอาจใช้เวลาราวหนึ่งนาที",
@@ -48,8 +48,9 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)");
 const solo = g => /solo|คนเดียว/i.test(g.facts?.Team || "");
 const isEmpty = v => !v || (Array.isArray(v) && !v.length);
 const SMALL = ["line", "cover", "reel", "facts", "points", "credits", "play"];
-const missing = g => Object.keys(TIPS).filter(k => g.big ? k !== "points" : SMALL.includes(k)).filter(k =>
+const missing = g => Object.keys(TIPS).filter(k => g.big ? k !== "points" : (g.roblox ? SMALL.slice(0, 4) : SMALL).includes(k)).filter(k =>
   k === "facts" ? Object.values(g.facts || {}).some(v => !v)
+  : k === "owned" ? isEmpty(g.owned) && !g.cases?.length
   : k === "team" ? isEmpty(g.team) && !solo(g)
   : k === "play" ? isEmpty(g.play) && isEmpty(g.links)
   : k === "goal" || k === "loop" ? isEmpty(g[k]) && !g.cases?.some(c => c.flow)
@@ -115,29 +116,40 @@ const feature = g => `<article ${theme(g)}><div class="feature">
 const card = g => `<a ${theme(g)} href="#${g.id}"><div class="card"><div class="pic">${picture(g)}</div>
   <h3>${g.title}</h3><p>${g.line}</p></div></a>`;
 
-// The list of small games, or the one that is open in its place
+// "More games": the list, or one small game in its place
 const more = g => {
-  const rest = shown().filter(x => !x.big);
-  if (!rest.length) return "";
-  if (!g) return `<section id="to-more"><h2>${w("More games")}</h2><div class="cards">${rest.map(card).join("")}</div></section>`;
-  return `<section id="to-more" ${theme(g, "mini")}><a class="pill return" href="#more">← ${w("Back to more games")}</a>
-  <div class="mini-in">${g.reel ? media(g, { file: g.reel, poster: g.cover }, "reel") : `<div class="blank">${need(g, "reel")}${need(g, "cover")}</div>`}
+  const small = shown().filter(x => !x.big && !x.roblox);
+  if (!g) return small.length ? `<section><h2>${w("More games")}</h2><div class="cards">${small.map(card).join("")}</div></section>` : "";
+  const still = g.cover ? media(g, { file: g.cover }, "quiet") : `<div class="blank">${need(g, "reel")}${need(g, "cover")}</div>`;
+  return `<section ${theme(g, "mini")}><a class="pill return" href="#more">← ${w("Back to more games")}</a>
+  <div class="mini-in">${g.reel ? media(g, { file: g.reel, poster: g.cover }, "reel") : still}
     <div><h2 tabindex="-1">${name(g)}</h2><p class="lead">${g.line}</p>${need(g, "line")}
       <p class="small meta">${Object.values(g.facts).filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>${need(g, "facts")}${pills(g.links)}${need(g, "play")}</div></div>
   <div class="points">${g.points.map(([skill, title, text, pic]) => `<div>${pic ? `<img src="${src(g, pic)}" alt="" loading="lazy">` : ""}<p class="shows">${skill}</p><h3>${title}</h3><p>${text}</p></div>`).join("")}</div>${need(g, "points")}
   ${g.credits.map(p => `<p class="small">${p}</p>`).join("")}${need(g, "credits")}</section>`;
 };
 
+// The black Roblox bar, it opens to show every Roblox game
+const tile = g => `<div ${theme(g)}><div class="pic">${media(g, { file: g.reel || g.cover, poster: g.cover }, "quiet")}</div>
+  <h3>${g.title}</h3><p>${g.line}</p><p class="meta">${Object.values(g.facts).filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>${pills(g.links)}</div>`;
+
+const roblox = open => {
+  const all = shown().filter(g => g.roblox);
+  return all.length ? `<details id="to-roblox" class="drop" ${open ? "open" : ""}><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg><span>${w("Roblox games")}</span></summary>
+    <p class="lead">${me.roblox}</p>${all.filter(g => g.big).map(feature).join("")}<section><div class="cards">${all.filter(g => !g.big).map(tile).join("")}</div>${me.robloxLink ? `<p class="more">${me.robloxMore} <a href="${me.robloxLink}">${me.robloxLink.replace("https://", "")}</a></p>` : ""}</section></details>` : "";
+};
+
 const skill = k => `<div class="skill"><b>${k.name}</b><div>${k.proof ? `<p>${k.proof}</p>` : ""}${k.pics?.length
   ? `<div class="pics">${k.pics.map(f => media({ id: "skills", title: k.name }, { file: f }, "quiet")).join("")}</div>` : ""}</div></div>`;
 
-function home(open) {
-  const big = shown().filter(g => g.big);
+function home(small, dropped) {
+  const big = shown().filter(g => g.big && !g.roblox);
   const proven = me.skills.filter(k => k.proof || k.pics?.length), plain = me.skills.filter(k => !proven.includes(k));
   return `<header class="hello drip">${nav()}
     <div class="hello-in"><div><h1>${me.role}</h1><p>${me.intro}</p></div>${mascot()}</div></header>
   <main><h2 class="sr" id="to-games">${w("Games")}</h2>${big.map(feature).join("")}
-  ${more(open)}
+  ${roblox(dropped)}
+  <div id="to-more">${more(small)}</div>
   <section id="to-skills" class="skills"><h2>${w("What I do")}</h2>${proven.map(skill).join("")}
     ${plain.length ? `<ul class="names">${plain.map(k => `<li>${k.name}</li>`).join("")}</ul>` : ""}
     ${plain.length ? tip("Say more about a skill", "Give it a <code>proof</code> sentence or a picture in <code>pics</code> and it gets its own line. Files go in <code>media/skills/</code>.") : ""}</section>
@@ -160,6 +172,10 @@ const flow = f => `<div class="flowbox"><h3>${f.title}</h3><ol class="flow" styl
     ? `<i class="trip">${w(side)}</i><span class="side">${s.yes || s.no}</span>` : ""}${i < f.steps.length - 1 ? `<i class="go">${on}</i>` : ""}</li>`; }).join("")}
   <li class="back"><span>${f.back}</span></li></ol>${f.note ? `<p>${f.note}</p>` : ""}</div>`;
 
+// One message, cut into the parts it holds
+const packet = p => `<div class="flowbox"><h3>${p.title}</h3><ol class="packet">${p.fields.map(([what, code, size]) =>
+  `<li><b>${what}</b><code>${code.split(", ").map(f => f.replace(/ (.+)/, " <i>$1</i>")).join("")}</code>${size ? `<span>${size}</span>` : ""}</li>`).join("")}${p.next ? `<li class="next">${p.next}</li>` : ""}</ol>${p.note ? `<p>${p.note}</p>` : ""}</div>`;
+
 const changes = c => `<table class="changes"><thead><tr><td></td>${c.head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${c.rows.map(([n, a, b]) =>
   `<tr><th scope="row">${n}</th><td data-l="${c.head[0]}">${a}</td><td data-l="${c.head[1]}">${b}</td></tr>`).join("")}</tbody></table>`;
 
@@ -176,8 +192,10 @@ function section(g, c) {
   const gallery = c.gallery ? `<div class="grow">${c.gallery.map(([f, t, p]) =>
     `<figure><img src="${src(g, f)}" alt="${t}" loading="lazy"><h3>${t}</h3><p>${p}</p></figure>`).join("")}</div>` : "";
   const words = wins + (c.changes ? changes(c.changes) : "");
-  return `<section id="to-${c.id}" class="${c.look || "plain"}"><p class="shows">${c.name}</p><h2>${c.title}</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ""}${gallery}${c.flow ? flow(c.flow) : ""}${c.versus ? versus(g, c.versus) : ""}
-    ${words || aside ? `<div class="case${c.gallery ? " far" : ""}${c.changes ? " wide" : ""}${words && aside ? "" : " alone"}">${c.mediaFirst ? aside + words : words + aside}</div>` : ""}${pills(c.links)}</section>`;
+  const head = `<p class="shows">${c.name}</p><h2>${c.title}</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ""}`;
+  if (c.slim && !c.flow) return `<section id="to-${c.id}" class="${c.look || "plain"}"><div class="case slim"><div>${head}${wins}</div>${aside}</div>${c.packet ? packet(c.packet) : ""}</section>`;
+  return `<section id="to-${c.id}" class="${c.look || "plain"}">${head}${gallery}${c.flow ? flow(c.flow) : ""}${c.packet ? packet(c.packet) : ""}${c.versus ? versus(g, c.versus) : ""}
+    ${words || aside ? `<div class="case${c.slim ? " slim" : ""}${c.gallery ? " far" : ""}${c.changes ? " wide" : ""}${words && aside ? "" : " alone"}">${c.mediaFirst ? aside + words : words + aside}</div>` : ""}${pills(c.links)}</section>`;
 }
 
 function game(g) {
@@ -194,8 +212,8 @@ function game(g) {
   ${g.award ? `<section class="award light"><img src="${src(g, g.award.image)}" alt="${w("Trophy")}: ${g.award.title}, ${g.award.event}">
     <div><h2>${g.award.title}</h2><p class="event">${g.award.event}</p><p>${g.award.text}</p>${g.award.link ? `<p><a href="${g.award.link}">${g.award.linkText || w("See the results")}</a></p>` : tip("Your award link", "Paste it in <code>award</code>, <code>link</code>.")}</div>${mascot(g)}</section>` : ""}
   <section><dl class="facts">${Object.entries(g.facts).filter(([, v]) => v).map(([k, v]) => `<div><dt>${w(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>${need(g, "facts")}
-    <div class="own"><div>${g.owned?.length ? `<h2>${w("What I owned")}</h2>${list(g.owned)}` : need(g, "owned")}</div>
-    <div>${g.team?.length ? `<h2>${w("What my teammates made")}</h2>${list(g.team)}` : need(g, "team")}</div></div></section>
+    ${g.owned?.length || g.team?.length || need(g, "owned") || need(g, "team") ? `<div class="own"><div>${g.owned?.length ? `<h2>${w("What I owned")}</h2>${list(g.owned)}` : need(g, "owned")}</div>
+    <div>${g.team?.length ? `<h2>${w("What my teammates made")}</h2>${list(g.team)}` : need(g, "team")}</div></div>` : ""}</section>
   ${g.play ? `<section><h2>${w("Play it")}</h2><div class="player"><button class="pill" data-play="${embed}">${w("Start")} ${g.title}</button><p class="small">${w("Best on a computer. The first load can take a minute.")}</p></div></section>` : ""}
   ${g.goal || g.loop?.length ? `<section class="mid"><div class="own flat"><div>${g.goal ? `<h2>${w("Design goal")}</h2><p>${g.goal}</p>` : need(g, "goal")}</div>
     <div>${g.loop?.length ? `<h2>${w("Core loop")}</h2><ol class="loop">${g.loop.map(s => `<li>${s}</li>`).join("")}</ol>` : need(g, "loop")}</div></div></section>` : ""}
@@ -204,7 +222,7 @@ function game(g) {
   ${g.credits?.length ? `<section><h2>${w("Credits")}</h2>${g.people?.length ? `<ul class="people">${g.people.map(([n, r, u]) =>
     `<li><h3>${n}</h3><p>${r}</p>${u ? `<a href="${u}" aria-label="${w("Contact")}: ${n}">${w("Contact")}</a>` : ""}</li>`).join("")}</ul>` : ""}<div class="split">${g.credits.map(p => `<p>${p}</p>`).join("")}</div></section>` : guide ? `<section>${need(g, "credits")}</section>` : ""}
   ${guide && missing(g).some(k => OPTIONAL.includes(k)) ? `<section class="extras">${["problems", "logo", "mascot", "play", "award", ...(g.goal || g.loop?.length ? [] : ["goal", "loop"]), "clip"].map(k => need(g, k)).join("")}</section>` : ""}
-  <section class="end light rise">${mascot(g)}<a href="#games">${w("All games")}</a>${next !== g ? `<a href="#${next.id}">${w("Next")}: ${next.title}</a>` : ""}</section></main></div>`;
+  <section class="end light rise">${mascot(g)}<a href="#${g.roblox ? "roblox" : "games"}">${w(g.roblox ? "Roblox games" : "All games")}</a>${next !== g ? `<a href="#${next.id}">${w("Next")}: ${next.title}</a>` : ""}</section></main></div>`;
 }
 
 const checklist = () => `<header class="hello drip">${nav()}</header><main><section class="check"><h1>What to put in</h1>
@@ -226,16 +244,19 @@ function show(event) {
   const [id, part] = (location.hash.slice(1) || "home").split("/");
   me = pick(ME); games = pick(GAMES);
   const g = (guide ? games : shown()).find(x => x.id === id);
-  const small = g && !g.big ? g : null;
+  const small = g && !g.big && !g.roblox ? g : null, inRoblox = id === "roblox" || g?.roblox && !g.big;
   const key = g?.big ? id : id === "guide" && guide ? "guide" : "home";
   if (page.dataset.key !== key || !event) {
     onScreen.disconnect();
-    page.innerHTML = (g?.big ? game(g) : key === "guide" ? checklist() : home(small)) + bar();
+    page.innerHTML = (g?.big ? game(g) : key === "guide" ? checklist() : home(small, inRoblox || page.querySelector(".drop")?.open)) + bar();
     page.dataset.key = key;
     document.documentElement.lang = lang;
     watch(page);
     page.querySelectorAll(".mascot").forEach(m => ["click", "pointerenter"].forEach(e => m.addEventListener(e, () => hop(m))));
     if (key === "home") hop(page.querySelector(".mascot"));
+    // Remember in the address that the bar is open, so the back button returns to it
+    page.querySelector(".drop summary")?.addEventListener("click", e =>
+      history.replaceState(null, "", e.currentTarget.parentElement.open ? "#games" : "#roblox"));
     page.querySelector("[data-play]")?.addEventListener("click", e => {
       e.target.parentElement.innerHTML = `<iframe src="${e.target.dataset.play}" title="${g.title}" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
     });
@@ -250,16 +271,19 @@ function show(event) {
     }));
     page.querySelector(".bar button")?.addEventListener("click", () => { guide = !guide; show(); });
   } else if (key === "home" && page.dataset.open !== (small?.id ?? "")) {
-    const old = document.getElementById("to-more");
-    old.querySelectorAll("video").forEach(v => onScreen.unobserve(v));
-    old.outerHTML = more(small);
-    watch(document.getElementById("to-more"));
-    document.querySelector("#to-more :is(h2[tabindex], .cards a)").focus({ preventScroll: true });
+    const box = document.getElementById("to-more");
+    box.querySelectorAll("video").forEach(v => onScreen.unobserve(v));
+    box.innerHTML = more(small);
+    watch(box);
+    box.querySelector("h2[tabindex], .cards a")?.focus({ preventScroll: true });
   }
   page.dataset.open = small?.id ?? "";
+  if (inRoblox) page.querySelector(".drop").open = true;
   document.title = g ? `${g.title} | ${me.name}` : `${me.name} | ${me.role}`;
-  const target = document.getElementById(`to-${small ? "more" : g ? part : id}`);
-  if (target) target.scrollIntoView(); else if (event) scrollTo(0, 0);
+  const target = document.getElementById(`to-${small ? "more" : inRoblox ? "roblox" : g ? part : id}`);
+  // Logos push the page down when they load, so wait for them before scrolling
+  if (target) Promise.allSettled([...page.querySelectorAll(".wordmark")].map(i => i.decode())).then(() => target.scrollIntoView());
+  else if (event) scrollTo(0, 0);
 }
 
 if (typeof GAMES === "undefined") page.innerHTML = `<p class="oops">games.js has a typing mistake, often a missing comma or quote. Press F12 and open Console to see the line number.</p>`;

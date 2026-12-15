@@ -49,13 +49,49 @@ const ME = {
   // Add as many skills as you want. Copy one { } line and change it.
   // proof: one sentence shown beside the name. Leave it "" and only the name shows.
   // pics: pictures or short MP4s from media/skills/, good for 3D models and particles.
+  // id + work: the name gets an arrow and opens this work in place of the list, at #id.
+  //   Each piece: title, line, meta (tools) and rows. A row is a list of [file, caption] from media/<id>/, shown side by side.
+  //   square: true when the videos are square.
+  // Visitors only see a skill that has work, proof or pics. Your computer shows them all.
   skills: [
     { name: t("Game design", "ออกแบบเกม"), proof: t("", ""), pics: [] },
     { name: t("Programming", "เขียนโปรแกรม"), proof: t("", ""), pics: [] },
     { name: t("Technical art", "Technical art"), proof: t("", ""), pics: [] },
     { name: t("Particles and VFX", "Particle และ VFX"), proof: t("", ""), pics: [] },
     { name: t("Sound", "เสียง"), proof: t("", ""), pics: [] },
-    { name: t("3D modelling", "ปั้น 3D model"), proof: t("", ""), pics: [] },
+    {
+      name: t("3D modelling", "ปั้น 3D model"), proof: t("", ""), pics: [],
+      id: "3d",
+      intro: t("Characters, props and animation, made in ZBrush and Maya.", "ตัวละคร prop และ animation ที่ทำใน ZBrush และ Maya"),
+      work: [
+        {
+          title: "Bunbun",
+          line: t("A mechanic character. Sculpted in ZBrush, then brought into Maya and rigged.",
+            "ตัวละครช่างซ่อมรถ ปั้นใน ZBrush แล้วนำเข้า Maya มาทำต่อและ rig"),
+          meta: ["ZBrush", "Maya"],
+          rows: [
+            [["bunbun-scene.webp", t("Scene render", "Render ในฉาก")]],
+            [["bunbun-turntable.mp4", "Turntable"], ["bunbun-zbrush.webp", t("ZBrush render", "Render จาก ZBrush")]],
+            [["bunbun-wire.webp", "Wireframe"], ["bunbun-rig.webp", "Rig"]],
+            [["bunbun-render.webp", "Render"], ["bunbun-keys.webp", t("Keychain", "พวงกุญแจ")], ["bunbun-back.webp", t("Back", "ด้านหลัง")]],
+          ],
+        },
+        {
+          title: t("Toy tank", "รถถังของเล่น"),
+          line: t("A chunky little tank on a display base, with an ammo crate.", "รถถังทรงอ้วนบนแท่นโชว์ พร้อมลังกระสุน"),
+          meta: ["Maya"],
+          rows: [[["tank.webp", "Render"], ["tank-wire.webp", "Wireframe"]]],
+        },
+        {
+          title: t("Animation set", "ชุด animation"),
+          line: t("The moves a game character needs: standing, walking, picking something up, falling and getting back up.",
+            "ท่าที่ตัวละครในเกมต้องใช้: ยืน เดิน หยิบของ ล้ม และลุกขึ้น"),
+          meta: ["Maya"],
+          square: true,
+          rows: [[["idle.mp4", "Idle"], ["walk.mp4", "Walk cycle"], ["pick-up.mp4", t("Pick up", "หยิบของ")], ["fall.mp4", t("Fall and get up", "ล้มแล้วลุกขึ้น")]]],
+        },
+      ],
+    },
     { name: t("UI art", "งานภาพ UI"), proof: t("", ""), pics: [] },
   ],
 };

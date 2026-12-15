@@ -8,8 +8,8 @@ let lang = new URLSearchParams(location.search).get("lang") || navigator.languag
 lang = lang.startsWith("th") ? "th" : "en";
 const TH = {
   "Contact": "ติดต่อ", "Say hello": "ทักทายกันได้", "Résumé": "Resume",
-  "Games": "เกม", "Skills": "ทักษะ", "More games": "เกมอื่น ๆ", "Back to more games": "กลับไปดูเกมอื่น ๆ", "Roblox games": "เกม Roblox", "See how I made it": "ดูเบื้องหลังการทำ",
-  "What I do": "ทำอะไรได้บ้าง", "On this page": "ในหน้านี้",
+  "Games": "เกม", "Skills": "ทักษะ", "More games": "เกมอื่น ๆ", "Back to more games": "กลับไปดูเกมอื่น ๆ", "Back to other skills": "กลับไปดูทักษะอื่น ๆ", "Roblox games": "เกม Roblox", "See how I made it": "ดูเบื้องหลังการทำ",
+  "Other skills": "ทักษะอื่น ๆ", "On this page": "ในหน้านี้",
   "What I owned": "ส่วนที่รับผิดชอบ", "What my teammates made": "ส่วนที่เพื่อนร่วมทีมทำ", "Play it": "ลองเล่น", "Start": "เริ่ม",
   "Best on a computer. The first load can take a minute.": "เล่นบนคอมพิวเตอร์ดีที่สุด โหลดครั้งแรกอาจใช้เวลาราวหนึ่งนาที",
   "Design goal": "เป้าหมายการออกแบบ", "Core loop": "วงจรการเล่นหลัก", "Problems worth explaining": "ปัญหาที่น่าเล่าให้ฟัง", "A problem worth explaining": "ปัญหาที่น่าเล่าให้ฟัง",
@@ -139,20 +139,33 @@ const roblox = open => {
     <p class="lead">${me.roblox}</p>${all.filter(g => g.big).map(feature).join("")}<section><div class="cards">${all.filter(g => !g.big).map(tile).join("")}</div>${me.robloxLink ? `<p class="more">${me.robloxMore} <a href="${me.robloxLink}">${me.robloxLink.replace("https://", "")}</a></p>` : ""}</section></details>` : "";
 };
 
-const skill = k => `<div class="skill"><b>${k.name}</b><div>${k.proof ? `<p>${k.proof}</p>` : ""}${k.pics?.length
+// A skill with work opens it in place of the list, like a small game does in "More games"
+const named = k => k.work ? `<a class="open" href="#${k.id}">${k.name}</a>` : k.name;
+const shot = (k, p, [file, caption]) => `<figure>${media({ id: k.id, title: p.title }, { file, caption: `${p.title}, ${caption}` }, "quiet")}<figcaption>${caption}</figcaption></figure>`;
+const work = k => `<a class="pill return" href="#skills">← ${w("Back to other skills")}</a><h2 tabindex="-1">${k.name}</h2>${k.intro ? `<p class="lead">${k.intro}</p>` : ""}
+  <div class="pieces">${k.work.map(p => `<div class="piece${p.square ? " square" : ""}"><h3>${p.title}</h3><p>${p.line}</p><p class="meta">${(p.meta || []).map(x => `<span>${x}</span>`).join("")}</p>
+    ${p.rows.map(r => `<div class="shots" style="--n:${r.length}">${r.map(x => shot(k, p, x)).join("")}</div>`).join("")}</div>`).join("")}</div>`;
+
+const skills = open => {
+  if (open) return work(open);
+  const all = me.skills.filter(k => guide || k.work || k.proof || k.pics?.length);
+  const proven = all.filter(k => k.proof || k.pics?.length), plain = all.filter(k => !proven.includes(k));
+  return `<h2>${w("Other skills")}</h2>${proven.map(skill).join("")}
+    ${plain.length ? `<ul class="names">${plain.map(k => `<li>${named(k)}</li>`).join("")}</ul>` : ""}
+    ${plain.length ? tip("Say more about a skill", "Give it a <code>proof</code> sentence or a picture in <code>pics</code> and it gets its own line. Files go in <code>media/skills/</code>. Visitors only see skills that have one, or <code>work</code>.") : ""}`;
+};
+
+const skill = k => `<div class="skill"><b>${named(k)}</b><div>${k.proof ? `<p>${k.proof}</p>` : ""}${k.pics?.length
   ? `<div class="pics">${k.pics.map(f => media({ id: "skills", title: k.name }, { file: f }, "quiet")).join("")}</div>` : ""}</div></div>`;
 
-function home(small, dropped) {
+function home(small, dropped, open) {
   const big = shown().filter(g => g.big && !g.roblox);
-  const proven = me.skills.filter(k => k.proof || k.pics?.length), plain = me.skills.filter(k => !proven.includes(k));
   return `<header class="hello drip">${nav()}
     <div class="hello-in"><div><h1>${me.role}</h1><p>${me.intro}</p></div>${mascot()}</div></header>
   <main><h2 class="sr" id="to-games">${w("Games")}</h2>${big.map(feature).join("")}
   ${roblox(dropped)}
   <div id="to-more">${more(small)}</div>
-  <section id="to-skills" class="skills"><h2>${w("What I do")}</h2>${proven.map(skill).join("")}
-    ${plain.length ? `<ul class="names">${plain.map(k => `<li>${k.name}</li>`).join("")}</ul>` : ""}
-    ${plain.length ? tip("Say more about a skill", "Give it a <code>proof</code> sentence or a picture in <code>pics</code> and it gets its own line. Files go in <code>media/skills/</code>.") : ""}</section>
+  <section id="to-skills" class="skills">${skills(open)}</section>
   <section id="to-contact" class="contact rise"><div class="me">
     ${me.photo ? `<img src="media/${me.photo}" alt="${me.person || me.name}">` : tip("Your picture", "A clear, friendly one. Put it in <code>media</code> and its file name in <code>photo</code>.")}
     <div><h2>${me.person || w("Say hello")}</h2>${me.person ? "" : tip("Your name", "The name employers should see. Goes in <code>person</code>.")}
@@ -262,15 +275,25 @@ function startCounting() {
   document.head.append(s);
 }
 
+// Put new content in one part of the home page, without drawing the whole page again
+function swap(id, html, focus) {
+  const box = document.getElementById(id);
+  box.querySelectorAll("video").forEach(v => onScreen.unobserve(v));
+  box.innerHTML = html;
+  watch(box);
+  if (focus) box.querySelector(focus)?.focus({ preventScroll: true });
+}
+
 function show(event) {
   const [id, part] = (location.hash.slice(1) || "home").split("/");
   me = pick(ME); games = pick(GAMES);
   const g = (guide ? games : shown()).find(x => x.id === id);
   const small = g && !g.big && !g.roblox ? g : null, inRoblox = id === "roblox" || g?.roblox && !g.big;
+  const sk = me.skills.find(k => k.work && k.id === id);
   const key = g?.big ? id : id === "guide" && guide ? "guide" : "home";
   if (page.dataset.key !== key || !event) {
     onScreen.disconnect();
-    page.innerHTML = (g?.big ? game(g) : key === "guide" ? checklist() : home(small, inRoblox || page.querySelector(".drop")?.open)) + bar();
+    page.innerHTML = (g?.big ? game(g) : key === "guide" ? checklist() : home(small, inRoblox || page.querySelector(".drop")?.open, sk)) + bar();
     page.dataset.key = key;
     document.documentElement.lang = lang;
     watch(page);
@@ -295,21 +318,19 @@ function show(event) {
       scrollTo({ top: y, behavior: "instant" });
     }));
     page.querySelector(".bar button")?.addEventListener("click", () => { guide = !guide; show(); });
-  } else if (key === "home" && page.dataset.open !== (small?.id ?? "")) {
-    const box = document.getElementById("to-more");
-    box.querySelectorAll("video").forEach(v => onScreen.unobserve(v));
-    box.innerHTML = more(small);
-    watch(box);
-    box.querySelector("h2[tabindex], .cards a")?.focus({ preventScroll: true });
+  } else if (key === "home") {
+    if (page.dataset.open !== (small?.id ?? "")) swap("to-more", more(small), !sk && "h2[tabindex], .cards a");
+    if (page.dataset.skill !== (sk?.id ?? "")) swap("to-skills", skills(sk), !small && "h2[tabindex], .open");
   }
   page.dataset.open = small?.id ?? "";
+  page.dataset.skill = sk?.id ?? "";
   if (inRoblox) page.querySelector(".drop").open = true;
   document.title = g ? `${g.title} | ${me.name}` : `${me.name} | ${me.role}`;
-  const target = document.getElementById(`to-${small ? "more" : inRoblox ? "roblox" : g ? part : id}`);
+  const target = document.getElementById(`to-${small ? "more" : sk ? "skills" : inRoblox ? "roblox" : g ? part : id}`);
   // Logos push the page down when they load, so wait for them before scrolling
   if (target) Promise.allSettled([...page.querySelectorAll(".wordmark")].map(i => i.decode())).then(() => target.scrollIntoView());
   else if (event) scrollTo(0, 0);
-  count(g ? [`/${g.id}`, g.title] : inRoblox ? ROBLOX : ["/", "Home"]);
+  count(g ? [`/${g.id}`, g.title] : sk ? [`/${sk.id}`, ME.skills.find(k => k.id === sk.id).name.en] : inRoblox ? ROBLOX : ["/", "Home"]);
 }
 
 if (typeof GAMES === "undefined") page.innerHTML = `<p class="oops">games.js has a typing mistake, often a missing comma or quote. Press F12 and open Console to see the line number.</p>`;

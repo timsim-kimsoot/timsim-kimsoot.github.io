@@ -21,10 +21,10 @@ const ME = {
   name: "WHATCHA! Games",
   role: t("Game designer and programmer", "นักออกแบบเกมและ programmer"),
   intro: t("I design game systems and build them, in Unity, Unreal and Roblox.",
-    "ออกแบบระบบเกมและลงมือสร้างเอง ทั้งใน Unity, Unreal และ Roblox"),
+    "ผมออกแบบระบบเกมและลงมือสร้างเอง ทั้งใน Unity, Unreal และ Roblox"),
   // Inside the black Roblox bar, above the games
   roblox: t("I made games on Roblox until 2024. Most of that work was commissions I can't show, but these I can.",
-    "ทำเกมบน Roblox จนถึงปี 2024 ส่วนใหญ่เป็นงาน commission ที่นำมาแสดงไม่ได้ แต่เกมเหล่านี้แสดงได้"),
+    "ทำเกมบน Roblox จนถึงปี 2024 ส่วนใหญ่เป็นงาน commission ที่เปิดให้ดูไม่ได้ แต่เกมพวกนี้ผมโชว์ได้"),
   robloxMore: t("Other projects I didn't mention here can be found on my Discord:", "ดู project อื่น ๆ ที่ไม่ได้พูดถึงได้ใน Discord:"),
   robloxLink: "https://discord.gg/MNQsVZCCHE",
 
@@ -32,7 +32,7 @@ const ME = {
   person: t("Pakim Watcharapravit", "ภาคิม วัชระประวิทย์"),   // your name, it becomes the title
   photo: "me.jpg",
   resume: t("", ""),       // "resume.pdf", and a Thai one if you have it
-  about: t("I'm a student at Silpakorn University. I love making silly games.", "เป็นนักศึกษามหาวิทยาลัยศิลปากร ชอบทำเกมบ๊อง ๆ"),
+  about: t("I'm a student at Silpakorn University. I love making silly games.", "ผมเป็นนักศึกษามหาวิทยาลัยศิลปากร และผมชอบทำเกมบ๊องๆ สนุกๆ"),
   email: "stupidkimsoot@gmail.com",
   links: [
     ["GitHub", "https://github.com/timsim-kimsoot"],
@@ -40,7 +40,7 @@ const ME = {
     // ["LinkedIn", "https://..."],
   ],
   why: t("Why a cheese? Cheese is comfort, and the splash under it is creativity.",
-    "ทำไมต้องชีส? ชีสคือความสบายใจ ส่วนที่กระเซ็นอยู่ข้างใต้คือความคิดสร้างสรรค์"),
+    "ทำไมต้องเป็นชีส? เพราะชีสคือความสบายใจ ส่วนที่กระเซ็นคือความคิดสร้างสรรค์"),
 
   // Visitor numbers, only you see them. Make a free account at goatcounter.com and write its account name here.
   // Leave it "" and nothing is counted.
@@ -60,7 +60,7 @@ const ME = {
     { name: t("Particles and VFX", "Particle และ VFX"), proof: t("", ""), pics: [] },
     { name: t("Sound", "เสียง"), proof: t("", ""), pics: [] },
     {
-      name: t("3D modelling", "ปั้น 3D model"), proof: t("", ""), pics: [],
+      name: t("3D modelling", "งานปั้น 3D model"), proof: t("", ""), pics: [],
       id: "3d",
       intro: t("Characters, props and animation, made in ZBrush and Maya.", "ตัวละคร prop และ animation ที่ทำใน ZBrush และ Maya"),
       work: [
@@ -85,7 +85,7 @@ const ME = {
         {
           title: t("Animation set", "ชุด animation"),
           line: t("The moves a game character needs: standing, walking, picking something up, falling and getting back up.",
-            "ท่าที่ตัวละครในเกมต้องใช้: ยืน เดิน หยิบของ ล้ม และลุกขึ้น"),
+            "ท่าทางตัวละครในเกม: ยืน เดิน หยิบของ ล้ม และลุกขึ้น"),
           meta: ["Maya"],
           square: true,
           rows: [[["idle.mp4", "Idle"], ["walk.mp4", "Walk cycle"], ["pick-up.mp4", t("Pick up", "หยิบของ")], ["fall.mp4", t("Fall and get up", "ล้มแล้วลุกขึ้น")]]],
@@ -103,7 +103,7 @@ const GAMES = [
     big: true,
     color: "#3fa34d",
     line: t("A 2D adventure where you grow from tadpole to frog, one energy bar powers every move, and nothing dies.",
-      "เกมผจญภัย 2D ที่คุณเติบโตจากลูกอ๊อดเป็นกบ ทุกท่าใช้พลังงานหลอดเดียวกัน และไม่มีตัวไหนต้องตาย"),
+      "เกมผจญภัย 2D ที่คุณเติบโตจากลูกอ๊อดเป็นกบ ทุกท่าใช้พลังงานหลอดเดียวกัน และไม่มีน้องตัวไหนที่ต้องตาย"),
     job: t("I did the programming, technical art, sound implementation and game systems design on a student team of five.",
       "รับผิดชอบการเขียนโปรแกรม technical art การใส่เสียง และการออกแบบระบบเกม ในทีมนักศึกษาห้าคน"),
     logo: "logo.png",
@@ -114,8 +114,8 @@ const GAMES = [
     poster: "still-village.jpg",
     play: "",
     links: [
-      [t("Play the demo", "เล่น demo"), "https://kimsim-kimsoot.itch.io/fribbles"],
-      [t("Play the first version", "เล่น version แรก"), "https://kimsim-kimsoot.itch.io/fribble-demo"],
+      [t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/fribbles"],
+      [t("Play the first version", "ลองเล่น version แรก"), "https://kimsim-kimsoot.itch.io/fribble-demo"],
     ],
     award: {
       title: "Best Game Design",
@@ -159,19 +159,19 @@ const GAMES = [
         name: SKILL.design,
         title: t("Growing up is the skill tree", "การเติบโตคือ skill tree"),
         look: "plain",
-        intro: t("Our design document came down to three rules: growth is the gameplay, you are small in a big world, and the environment is the puzzle.",
-          "เอกสารออกแบบเกมของทีมสรุปได้เป็นกฎสามข้อ: การเติบโตคือ gameplay คุณตัวเล็กในโลกใบใหญ่ และสภาพแวดล้อมคือ puzzle"),
+        intro: t("Our design document came down to three rules: growth is the gameplay, you are small little frog in a big world, and the environment is the puzzle.",
+          "เอกสารออกแบบเกมของทีมสรุปได้เป็นกฎสามข้อ: การเติบโตคือ gameplay คุณเป็นน้องกบตัวเล็กในโลกใบใหญ่ และสภาพแวดล้อมคือ puzzle"),
         gallery: [
-          ["still-surface.jpg", t("Tadpole", "ลูกอ๊อด"), t("Swims, dashes and shoots droplets. Slow on land.", "ว่ายน้ำ dash และยิง droplet ได้ แต่เดินบนบกช้า")],
+          ["still-surface.jpg", t("Tadpole", "ลูกอ๊อด"), t("Swims, dashes and shoots droplets. Slow on land.", "ว่ายน้ำ dash และยิงหยดน้ำได้ แต่เดินบนบกช้า")],
           ["still-lotus.jpg", t("Legged tadpole", "ลูกอ๊อดมีขา"), t("Walks and jumps at full speed.", "เดินและกระโดดได้เต็มความเร็ว")],
-          ["still-climb.jpg", t("Froglet", "กบน้อย"), t("Climbs walls and gains a charged hop.", "ปีนกำแพงได้ และได้ท่า charged hop")],
+          ["still-climb.jpg", t("Froglet", "กบน้อย"), t("Climbs walls and gains a charged hop.", "ปีนกำแพงได้ และได้ท่ากระโดดสูง")],
           ["still-swing.jpg", t("Frog", "กบ"), t("Grabs food and swings with its tongue.", "ใช้ลิ้นคว้าอาหารและโหนตัว")],
         ],
         flow: {
           title: t("How the game plays", "เกมนี้เล่นอย่างไร"),
           steps: [
             { do: t("Explore a new room", "สำรวจห้องใหม่") },
-            { ask: t("Enough energy?", "พลังงานพอไหม?"), no: t("Eat. Stun a flea or shoot down some moss", "หาอะไรกิน stun ไรน้ำ หรือยิงมอสให้ร่วงลงมา") },
+            { ask: t("Enough energy?", "พลังงานพอไหม?"), no: t("Eat. Stun a flea or shoot down some moss", "หาอะไรกิน กินไรน้ำ หรือยิงมอสให้ร่วงลงมา") },
             { ask: t("Got the move for it?", "มีท่าที่ต้องใช้ไหม?"), no: t("Leave it and come back when you have grown", "ข้ามไปก่อน แล้วกลับมาใหม่ตอนโตขึ้น") },
             { do: t("Spend energy to get through", "ใช้พลังงานเพื่อผ่านไปให้ได้") },
             { ask: t("Creature in the way?", "มีตัวอะไรขวางทางไหม?"), yes: t("Daze it, then dash in while it is stunned", "ทำให้มึน แล้ว dash ใส่ตอนมันติด stun") },

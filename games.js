@@ -29,10 +29,10 @@ const ME = {
   robloxLink: "https://discord.gg/MNQsVZCCHE",
 
   // The Contact section at the bottom of the home page. Files go in the media folder.
-  person: t("Pakim Watcharapravit", ""),   // your name, it becomes the title
+  person: t("Pakim Watcharapravit", "ภาคิม วัชระประวิทย์"),   // your name, it becomes the title
   photo: "me.jpg",
   resume: t("", ""),       // "resume.pdf", and a Thai one if you have it
-  about: t("", ""),
+  about: t("I'm a student at Silpakorn University. I love making silly games.", "เป็นนักศึกษามหาวิทยาลัยศิลปากร ชอบทำเกมบ๊อง ๆ"),
   email: "stupidkimsoot@gmail.com",
   links: [
     ["GitHub", "https://github.com/timsim-kimsoot"],
@@ -127,8 +127,7 @@ const GAMES = [
       linkText: t("See the results", "ดูผลรางวัล"),
     },
     facts: {
-      Role: t("Programmer, technical artist, sound, systems design",
-        "Programmer, technical artist, เสียง และออกแบบระบบ"),
+      Role: t("Developer, programmer, game design", "Developer, programmer และออกแบบเกม"),
       Team: t("Five students", "นักศึกษาห้าคน"),
       Time: t("February to November 2026", "กุมภาพันธ์ถึงพฤศจิกายน 2026"),
       "Made with": "Unity 6, C#, URP 2D, Shader Graph, HLSL",
@@ -329,15 +328,13 @@ for (int i = 0; i < count; i++)
     problems: [
       [t("The hop felt like a dash", "Hop แล้วรู้สึกเหมือน dash"), t("The frog left the ground but slid forward flat. Two causes: letting go of the key added extra gravity, and the ground check snapped it back down. I turned both off during takeoff and kept the forward speed, and it became a curved jump.",
         "กบลอยพ้นพื้นแล้วแต่ไถลไปข้างหน้าแบน ๆ สาเหตุมีสองอย่าง คือการปล่อยปุ่มทำให้ gravity เพิ่ม และระบบ ground check ดึงกบกลับลงมา จึงปิดทั้งสองอย่างตอนออกตัวและคงความเร็วไปข้างหน้าไว้ hop ก็โค้งสวยขึ้นทันที")],
-      [t("The sky was always black", "ท้องฟ้าดำตลอดเวลา"), t("Unity's 2D renderer never draws a skybox. I drew the gradient on a mesh that fills the camera instead, which also let every room have its own sky colours and blend between them.",
-        "2D Renderer ของ Unity ไม่วาด skybox เลย จึงวาด gradient บน mesh ที่คลุมเต็มกล้องแทน ทำให้แต่ละห้องมีสีท้องฟ้าของตัวเองและค่อย ๆ เปลี่ยนเข้าหากันได้ด้วย")],
     ],
     // The empty "" at the end is their contact link. Put it in when they give you one, like "https://their-portfolio"
     people: [
-      ["Rungratsamee Faengchai", t("Co-designer, lead UX/UI designer", "Co-designer และหัวหน้าทีม UX/UI"), ""],
-      ["Nattaya Sriwattanapong", t("Character design and animation", "ออกแบบตัวละครและ animation"), ""],
-      ["Keerati Koonprayoonsawad", t("Environment art and level design", "งานภาพฉากและออกแบบด่าน"), ""],
-      ["Peerapat Keatisuda", t("UX/UI design and map building", "ออกแบบ UX/UI และสร้าง map"), ""],
+      [t("Rungratsamee Faengchai", "รุ้งรัศมี แฝงชัย"), t("Co-designer, lead UX/UI designer", "Co-designer และหัวหน้าทีม UX/UI"), ""],
+      [t("Nattaya Sriwattanapong", "ณัฐธยาน์ ศรีวัฒนพงศ์"), t("Character design and animation", "ออกแบบตัวละครและ animation"), ""],
+      [t("Keerati Koonprayoonsawad", "กีรติ คุณประยูรสวัสดิ์"), t("Environment art and level design", "งานภาพฉากและออกแบบด่าน"), ""],
+      [t("Peerapat Keatisuda", "พีรพัฒน์ เกียรติสุดา"), t("UX/UI design and map building", "ออกแบบ UX/UI และสร้าง map"), ""],
     ],
     credits: [
       t("My four teammates made all the art and animation, and they helped me design the game too.",
@@ -416,7 +413,7 @@ for (int i = 0; i < count; i++)
     play: "",
     links: [[t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/bake-it"]],
     facts: {
-      Role: t("Game design, programming, UI and UX", "ออกแบบเกม, programming, UI และ UX"),
+      Role: t("Developer, programming, game design, UI and UX", "Developer, programming, ออกแบบเกม, UI และ UX"),
       Team: t("Solo school project", "ทำคนเดียว เป็น project วิชาเรียน"),
       Time: t("August to September 2025", "สิงหาคมถึงกันยายน 2025"),
       "Made with": "Unity 6, C#, Illustrator",
@@ -592,12 +589,12 @@ for (int i = 0; i < count; i++)
     links: [[t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/last-minutes"]],
     facts: { Role: t("Programming and UX design", "เขียนโปรแกรมและออกแบบ UX"), Team: t("Made in 3 days for SU ICT Design Jam 2025", "ทำใน 3 วันที่งาน SU ICT Design Jam 2025"), "Made with": "Unity" },
     points: [
+      [SKILL.design, t("You only need the mouse", "ใช้แค่ mouse ก็เล่นได้"),
+        t("Every game is about fast reactions, so I kept them all to the mouse. Click the notes, drag the coins, hold to keep the motorbike up. A mistake costs you seconds, not the round.",
+          "ทุกเกมต้องตอบสนองให้ไว เลยออกแบบให้ใช้แค่ mouse ทั้งหมด กดโน้ต ลากเหรียญ หรือกดค้างไม่ให้มอไซค์ล้ม ถ้าพลาดก็แค่เสียเวลาไม่กี่วินาที ยังไม่แพ้"), "keyboard.jpg"],
       [SKILL.ui, t("A few words, then go", "บอกสั้น ๆ แล้วเริ่มเลย"),
         t("Each game starts with one short line telling you what to do. You can already see the game behind it, through a hole shaped like his head.",
           "ก่อนเริ่มแต่ละเกมจะมีข้อความสั้น ๆ บรรทัดเดียวบอกว่าต้องทำอะไร และมองเห็นเกมที่รออยู่ผ่านช่องรูปหัวของตัวละคร"), "card.jpg"],
-      [SKILL.ui, t("You only need the mouse", "ใช้แค่ mouse ก็เล่นได้"),
-        t("Every game is about fast reactions, so I kept them all to the mouse. Click the notes, drag the coins, hold to keep the motorbike up. A mistake costs you seconds, not the round.",
-          "ทุกเกมต้องตอบสนองให้ไว เลยออกแบบให้ใช้แค่ mouse ทั้งหมด กดโน้ต ลากเหรียญ หรือกดค้างไม่ให้มอไซค์ล้ม ถ้าพลาดก็แค่เสียเวลาไม่กี่วินาที ยังไม่แพ้"), "keyboard.jpg"],
       [SKILL.programming, t("Six minigames on one base", "Minigame 6 เกมบนระบบฐานเดียว"),
         t("Coins, the bus, the keyboard, the printer, the motorbike and the mosquitoes all share one start, timer, win and lose. Every win makes the next ones harder.",
           "เกมเหรียญ รถเมล์ keyboard เครื่องพิมพ์ มอไซค์ และยุง ใช้ระบบเริ่ม จับเวลา ชนะ และแพ้ชุดเดียวกัน ยิ่งชนะ เกมถัดไปยิ่งยาก"), "stickers.webp"],
@@ -616,15 +613,12 @@ for (int i = 0; i < count; i++)
     links: [[t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/sled-it"]],
     facts: { Role: t("Game design and programming", "ออกแบบเกมและเขียนโปรแกรม"), Team: t("Solo", "ทำคนเดียว"), Time: t("August to September 2025", "สิงหาคมถึงกันยายน 2025"), "Made with": "Unity 6" },
     points: [
-      [SKILL.design, t("The avalanche never gives up", "หิมะถล่มไม่เคยยอมแพ้"),
-        t("Get more than 35 metres ahead and it speeds up to catch you. The chase music fades in as it gets close, so you hear it before you see it.",
-          "ถ้าทิ้งห่างเกิน 35 เมตร มันจะเร่งขึ้นมาตามให้ทัน และเพลงไล่ล่าจะค่อย ๆ ดังขึ้นเมื่อเข้าใกล้ คุณจึงได้ยินก่อนจะมองเห็น"), "peak.jpg"],
-      [SKILL.programming, t("A new mountain every run", "ภูเขาไม่ซ้ำกันทุกรอบ"),
-        t("Each run joins 100 pieces of slope, picked from 16 I built by hand. A piece you just passed is less likely to come up again, and some hold a gift that turns you into a cookie magnet.",
-          "แต่ละรอบต่อทางลาด 100 ชิ้น สุ่มจาก 16 แบบที่สร้างเอง ชิ้นที่เพิ่งผ่านไปจะมีโอกาสออกซ้ำน้อยลง บางชิ้นมีของขวัญที่เปลี่ยนคุณเป็นแม่เหล็กดูด cookie"), "gift.jpg"],
       [SKILL.design, t("Trees are there to stop you", "ต้นไม้มีไว้หยุดคุณ"),
         t("Hit one and it throws you back while the avalanche keeps coming. Flip off a ramp for 3 safe seconds, or turn into a reindeer and smash straight through.",
           "ชนแล้วจะกระเด็นถอยหลัง ขณะที่หิมะถล่มยังไล่มาไม่หยุด ตีลังกาจากเนินเพื่อปลอดภัย 3 วินาที หรือแปลงร่างเป็น reindeer แล้วพุ่งทะลุต้นไม้ไปเลย"), "reindeer.jpg"],
+      [SKILL.programming, t("A new mountain every run", "ภูเขาไม่ซ้ำกันทุกรอบ"),
+        t("Each run joins 100 pieces of slope, picked from 16 I built by hand. A piece you just passed is less likely to come up again, and some hold a gift that turns you into a cookie magnet.",
+          "แต่ละรอบต่อทางลาด 100 ชิ้น สุ่มจาก 16 แบบที่สร้างเอง ชิ้นที่เพิ่งผ่านไปจะมีโอกาสออกซ้ำน้อยลง บางชิ้นมีของขวัญที่เปลี่ยนคุณเป็นแม่เหล็กดูด cookie"), "gift.jpg"],
     ],
     credits: [t("3D models by Kenney.", "Model 3D โดย Kenney")],
   },
@@ -664,7 +658,7 @@ for (int i = 0; i < count; i++)
     play: "",
     links: [],
     facts: {
-      Role: t("All of the programming, including the UI", "เขียนโปรแกรมทั้งหมด รวมถึง UI"),
+      Role: t("Developer, programming, UX and UI", "Developer, programming, UX และ UI"),
       Team: "",
       Time: t("2023 to 2024", "2023 ถึง 2024"),
       "Made with": "Roblox Studio, Luau, Fusion",
@@ -808,7 +802,7 @@ for (int i = 0; i < count; i++)
     cover: "cover.jpg",
     reel: "reel.mp4",
     links: [],
-    facts: { Time: t("2022 to 2023", "2022 ถึง 2023"), "Made with": "Roblox Studio" },
+    facts: { Role: "Developer", Time: t("2022 to 2023", "2022 ถึง 2023"), "Made with": "Roblox Studio" },
   },
   {
     id: "rumble-brawl",
@@ -819,7 +813,7 @@ for (int i = 0; i < count; i++)
     cover: "cover.jpg",
     reel: "reel.mp4",
     links: [],
-    facts: { Time: "2022", "Made with": "Roblox Studio" },
+    facts: { Role: "Developer", Time: "2022", "Made with": "Roblox Studio" },
   },
   {
     id: "basically-untitled-game",
@@ -831,7 +825,7 @@ for (int i = 0; i < count; i++)
     cover: "cover.jpg",
     reel: "",
     links: [[t("Play it on Roblox", "เล่นบน Roblox"), "https://www.roblox.com/games/7069089829/Basically-Untitled-Game"]],
-    facts: { Time: t("2021 to 2022", "2021 ถึง 2022"), "Made with": "Roblox Studio" },
+    facts: { Role: "Developer", Time: t("2021 to 2022", "2021 ถึง 2022"), "Made with": "Roblox Studio" },
   },
 
   // NEW GAME: copy from the next { to the matching }, and paste it above this line.

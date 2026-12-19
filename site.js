@@ -207,7 +207,7 @@ const versus = (g, v) => `<div class="versus">${v.map(([title, old, now, text]) 
 
 function section(g, c) {
   const wins = c.wins ? `<ul class="wins">${c.wins.map(([n, what, how]) =>
-    `<li><b${String(n).replace(/\p{M}/gu, "").length > 4 ? ' class="long"' : ""}>${n}</b><div><strong>${what}</strong>${how}</div></li>`).join("")}</ul>` : "";
+    `<li><b class="${/\p{L}{7}/u.test(n) ? "longer" : String(n).replace(/\p{M}/gu, "").length > 4 ? "long" : ""}">${n}</b><div><strong>${what}</strong>${how}</div></li>`).join("")}</ul>` : "";
   const bars = c.bars ? `<div><h3>${c.bars.title}</h3><div class="bars">${c.bars.items.map(([n, v]) =>
     `<div>${n}<span><i style="width:${v / c.bars.max * 100}%">${v}</i></span></div>`).join("")}</div></div><p>${c.bars.note || ""}</p>` : "";
   const code = c.code ? `<figure><pre><code>${esc(c.code.text)}</code></pre><figcaption>${c.code.caption || ""}</figcaption></figure>` : "";
@@ -216,7 +216,7 @@ function section(g, c) {
     `<figure><img src="${src(g, f)}" alt="${t}" loading="lazy"><h3>${t}</h3><p>${p}</p></figure>`).join("")}</div>` : "";
   const words = wins + (c.changes ? changes(c.changes) : "");
   const head = `<p class="shows">${c.name}</p><h2>${c.title}</h2>${c.intro ? `<p class="lead">${c.intro}</p>` : ""}`;
-  if (c.slim && !c.flow) return `<section id="to-${c.id}" class="${c.look || "plain"}"><div class="case slim"><div>${head}${wins}</div>${aside}</div>${c.packet ? packet(c.packet) : ""}</section>`;
+  if (c.slim && !c.flow) return `<section id="to-${c.id}" class="${c.look || "plain"}"><div class="case slim${c.snug ? " snug" : ""}"><div>${head}${wins}</div>${aside}</div>${c.packet ? packet(c.packet) : ""}</section>`;
   return `<section id="to-${c.id}" class="${c.look || "plain"}">${head}${gallery}${c.flow ? flow(c.flow) : ""}${c.packet ? packet(c.packet) : ""}${c.versus ? versus(g, c.versus) : ""}
     ${words || aside ? `<div class="case${c.slim ? " slim" : ""}${c.gallery ? " far" : ""}${c.changes ? " wide" : ""}${words && aside ? "" : " alone"}">${c.mediaFirst ? aside + words : words + aside}</div>` : ""}${pills(c.links)}</section>`;
 }

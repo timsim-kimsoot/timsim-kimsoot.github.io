@@ -11,15 +11,15 @@ const t = (en, th) => ({ en, th });
 const SKILL = {
   design: t("Game design", "ออกแบบเกม"),
   decisions: t("Design decisions", "เหตุผลในการออกแบบ"),
-  ui: t("UI and UX", "UI และ UX"),
+  ui: t("UX/UI", "UX/UI"),
   feedback: t("Feedback", "Feedback"),
   programming: t("Programming", "เขียนโปรแกรม"),
-  techart: t("Tech art and sound", "Technical art และเสียง"),
+  techart: t("Technical art and sound", "Technical art และเสียง"),
 };
 
 const ME = {
   name: "WHATCHA! Games",
-  role: t("Game designer and programmer", "นักออกแบบเกมและ programmer"),
+  role: t("Game designer and programmer", "Game designer และ programmer"),
   intro: t("I design game systems and build them, in Unity, Unreal and Roblox.",
     "ผมออกแบบระบบเกมและลงมือสร้างเอง ทั้งใน Unity, Unreal และ Roblox"),
   // Inside the black Roblox bar, above the games
@@ -33,7 +33,7 @@ const ME = {
   photo: "me.jpg",
   resume: t("", ""),       // "resume.pdf", and a Thai one if you have it
   about: t("I'm a student at Silpakorn University. I love making silly games and watching people play them. I want to keep growing as a game designer.",
-    "ผมเป็นนักศึกษามหาวิทยาลัยศิลปากร และผมชอบทำเกมบ๊องๆ สนุกๆ แล้วได้ดูคนอื่นเล่น ผมอยากเก่งขึ้นเรื่อยๆ ในฐานะนักออกแบบเกม"),
+    "ผมเป็นนักศึกษามหาวิทยาลัยศิลปากร ผมชอบทำเกมบ๊องๆ สนุกๆ และการได้ดูคนอื่นเล่นเกมที่ผมสร้าง ผมอยากเรียนรู้ฝึกฝนให้เก่งขึ้นเรื่อยๆ ในฐานะของ game designer"),
   email: "stupidkimsoot@gmail.com",
   links: [
     ["GitHub", "https://github.com/timsim-kimsoot"],
@@ -128,7 +128,7 @@ const GAMES = [
       linkText: t("See the results", "ดูผลรางวัล"),
     },
     facts: {
-      Role: t("Developer, programmer, game design", "Developer, programmer และออกแบบเกม"),
+      Role: "Developer, game designer, programmer",
       Team: t("Five students", "นักศึกษาห้าคน"),
       Time: t("February to November 2026", "กุมภาพันธ์ถึงพฤศจิกายน 2026"),
       "Made with": "Unity 6, C#, URP 2D, Shader Graph, HLSL",
@@ -182,9 +182,9 @@ const GAMES = [
           note: t("The demo goes round this loop three times, from tadpole to frog.", "Demo วน loop นี้สามรอบ ตั้งแต่ลูกอ๊อดจนเป็นกบ"),
         },
         wins: [
-          [t("1 bar", "1 หลอด"), t("Made one energy bar pay for every move", "ให้ทุกท่าใช้พลังงานหลอดเดียวกัน"), t("In the first version it refilled by itself in three seconds. Now it comes from food, so hunting is part of every plan.",
+          [t("Fuel", "พลัง"), t("Made one energy bar pay for every move", "ให้ทุกท่าใช้พลังงานหลอดเดียวกัน"), t("In the first version it refilled by itself in three seconds. Now it comes from food, so hunting is part of every plan.",
             "Version แรกพลังงานเต็มเองในสามวินาที ตอนนี้ต้องได้จากอาหาร การหาของกินจึงเป็นส่วนหนึ่งของทุกแผน")],
-          ["0 HP", t("Took hit points out of the game", "ตัดค่า HP ออกจากเกม"), t("The energy you spend on a hit builds the creature's daze until it is stunned. Nothing dies: you scare it off, tire it out or eat it.",
+          [t("Daze", "มึน"), t("Took hit points out of the game", "ตัดค่า HP ออกจากเกม"), t("The energy you spend on a hit builds the creature's daze until it is stunned. Nothing dies: you scare it off, tire it out or eat it.",
             "พลังงานที่ใช้โจมตีจะสะสมเป็น daze จนมันติด stun ไม่มีตัวไหนตาย มีแค่ตกใจหนี หมดแรง หรือโดนกิน")],
           [t("Eat", "กิน"), t("Made the pond eat or be eaten", "ในบ่อนี้ ไม่กินก็โดนกิน"), t("It's a small ecosystem. Fleas, fireflies and snails are your food, and to the beetle and the dragonfly larvae, you are theirs. A bite costs you energy, so every meal and every mistake use the same bar.",
             "บ่อนี้เป็นระบบนิเวศเล็ก ๆ ไรน้ำ หิ่งห้อย และหอยคืออาหารของเรา ส่วนด้วงดิ่งกับตัวอ่อนแมลงปอก็มองเราเป็นอาหารเหมือนกัน โดนกัดแล้วเสียพลังงาน ทั้งมื้ออาหารและความผิดพลาดจึงอยู่ในหลอดเดียวกัน")],
@@ -259,12 +259,12 @@ const GAMES = [
         intro: t("The first demo was ready in April 2026, and in July we started over. It plays much the same, but it feels like a different game. My teammates redrew the world while I rebuilt the movement, the combat and the tutorial.",
           "Demo แรกเสร็จในเดือนเมษายน 2026 แล้วเดือนกรกฎาคมก็เริ่มใหม่หมด วิธีเล่นยังคล้ายเดิม แต่ความรู้สึกตอนเล่นต่างกันคนละเกม เพื่อนร่วมทีมวาดโลกขึ้นใหม่ ส่วนการเคลื่อนไหว การต่อสู้ และ tutorial ก็รื้อเขียนใหม่ทั้งหมด"),
         versus: [
-          [t("Learning to charge", "เรียนรู้การ charge"), { file: "first-tutorial.mp4", poster: "first-tutorial.jpg" }, { file: "clip-charge.mp4", poster: "tut-charge.jpg" },
-            t("A sign in the water told you to hold the button. Now roots block the way and you find out why.", "แต่ก่อนมีป้ายในน้ำบอกให้กดค้าง ตอนนี้มีรากไม้ขวางทาง แล้วผู้เล่นได้รู้เองว่าต้อง charge ไปทำไม")],
-          [t("The first boss", "Boss ตัวแรก"), { file: "first-boss.mp4", poster: "first-boss.jpg" }, { file: "clip-boss.mp4", poster: "still-boss-telegraph.jpg" },
-            t("You shot a dragonfly three times, broke the cattail it landed on, and repeated that. Now you watch the beetle aim and bait it into the wall.", "แต่ก่อนยิงแมลงปอสามที ทำลายต้นธูปฤๅษีที่มันเกาะ แล้ววนซ้ำ ตอนนี้ต้องดูด้วงเล็ง แล้วล่อให้มันชนกำแพง")],
-          [t("Crossing on leaves", "ข้ามด้วยใบไม้"), { file: "first-garden.mp4", poster: "first-garden.jpg" }, { file: "clip-lotus-bloom.mp4", poster: "still-lotus.jpg" },
-            t("Leaves were only platforms. Now they hold water: shoot droplets in to fill one, then swim and dash to the next.", "แต่ก่อนใบไม้เป็นแค่ที่เหยียบ ตอนนี้ใส่น้ำได้ ยิง droplet เติมให้เต็ม แล้วว่ายและ dash ไปใบถัดไป")],
+          [t("Learning to play", "เรียนรู้วิธีเล่น"), { file: "first-tutorial.mp4", poster: "first-tutorial.jpg" }, { file: "clip-charge.mp4", poster: "tut-charge.jpg" },
+            t("The first version only had text telling you what to press. So we made a proper tutorial: each room has a problem, like roots in the way, and you learn the move by solving it.", "Version แรกมีแค่ข้อความบอกให้กดปุ่ม เราจึงทำ tutorial ขึ้นมาจริง ๆ แต่ละห้องมีปัญหาให้แก้ เช่น รากไม้ขวางทาง แล้วผู้เล่นจะเรียนรู้ท่าจากการลงมือทำ")],
+          [t("Combat", "การต่อสู้"), { file: "first-boss.mp4", poster: "first-boss.jpg" }, { file: "clip-boss.mp4", poster: "still-boss-telegraph.jpg" },
+            t("A fight used to feel like a puzzle you had to solve, and it wasn't intuitive to players. So we made a combat system: daze the enemy until it's stunned, then punish it.", "แต่ก่อนการต่อสู้เหมือน puzzle ที่ต้องหาคำตอบ และผู้เล่นดูไม่ค่อยออกว่าต้องทำอะไร เราจึงทำระบบต่อสู้ขึ้นมา ทำให้ศัตรูมึนจนติด stun แล้วค่อยโจมตีซ้ำ")],
+          [t("Built for the future", "สร้างเผื่ออนาคต"), { file: "first-garden.mp4", poster: "first-garden.jpg" }, { file: "clip-lotus-bloom.mp4", poster: "still-lotus.jpg" },
+            t("We rewrote the game to be scalable, so adding more takes little time. Old mechanics got a new look and feel too: leaves used to be platforms, now you swim in them.", "เราเขียนเกมใหม่ให้ต่อยอดได้ง่าย จะเพิ่มอะไรก็ใช้เวลาไม่นาน ส่วน mechanic เดิมก็ได้หน้าตาและความรู้สึกใหม่ด้วย เช่น ใบไม้ที่เคยเป็นแค่ที่เหยียบ ตอนนี้ใส่น้ำแล้วลงไปว่ายได้")],
         ],
         links: [
           [t("Play the first version", "เล่น version แรก"), "https://kimsim-kimsoot.itch.io/fribble-demo"],
@@ -301,15 +301,20 @@ const GAMES = [
         title: t("Plants, water and sound", "ต้นไม้ น้ำ และเสียง"),
         look: "mid",
         wins: [
-          ["122", t("Made 122 foliage sprites sway and part around characters",
+          [t("Sway", "ไหว"), t("Made 122 foliage sprites sway and part around characters",
             "ทำให้ sprite ต้นไม้ 122 ชิ้นไหวและแหวกหลบตัวละคร"), t("A Shader Graph with custom HLSL reads up to 16 characters from one shared list, so plants need no bending script.",
             "Shader Graph ที่ใช้ HLSL เขียนเองอ่านตำแหน่งตัวละครได้สูงสุด 16 ตัวจาก list เดียว ต้นไม้จึงไม่ต้องมี script เอนหลบ")],
-          ["9", t("Stopped all nine village water surfaces from simulating at once",
-            "หยุดไม่ให้ผิวน้ำทั้งเก้าจุดในหมู่บ้าน simulate คลื่นพร้อมกัน"), t("I patched the water engine to freeze waves outside the current room. Frozen water still draws.",
+          [t("Wave", "คลื่น"), t("Stopped water surfaces from simulating all at once",
+            "หยุดไม่ให้ผิวน้ำทุกจุด simulate คลื่นพร้อมกัน"), t("I patched the water engine to freeze waves outside the current room. Frozen water still draws.",
             "แก้ water engine ให้หยุดคลื่นที่อยู่นอกห้องปัจจุบัน โดยผิวน้ำยังแสดงผลตามปกติ")],
-          ["16", t("Built positional sound that reuses 16 sources",
+          [t("Hear", "เสียง"), t("Built positional sound that reuses 16 sources",
             "สร้าง positional sound ที่หมุนเวียนใช้ audio source แค่ 16 ตัว"), t("Busy fights do not keep creating new objects, and four channels keep music, creatures, background and interface balanced.",
             "ฉากต่อสู้ที่วุ่นวายไม่ต้องสร้าง object ใหม่ตลอดเวลา และแยกเป็นสี่ช่องเพื่อปรับ balance ของเพลง สิ่งมีชีวิต ฉากหลัง และ UI")],
+        ],
+        slim: true,
+        snug: true,
+        media: [
+          { file: "clip-plants.mp4", poster: "still-plants.jpg", caption: t("The vine leans away as the tadpole swims past, then swings back.", "เถาวัลย์เอนหลบตอนลูกอ๊อดว่ายผ่าน แล้วแกว่งกลับมาที่เดิม") },
         ],
         code: {
           text: `// Plants lean away from anyone close, strongest at the centre
@@ -321,8 +326,8 @@ for (int i = 0; i < count; i++)
     float falloff = saturate(1.0 - dist / max(actor.z, 1e-4));
     push += (delta / dist) * (falloff * falloff * actor.w);
 }`,
-          caption: t("From FoliageBend.hlsl, the custom function inside the foliage Shader Graph.",
-            "จาก FoliageBend.hlsl ซึ่งเป็น custom function ใน Shader Graph ของต้นไม้"),
+          caption: t("From FoliageBend.hlsl, used by the foliage Shader Graph.",
+            "จาก FoliageBend.hlsl ที่ใช้ใน Shader Graph ของต้นไม้"),
         },
       },
     ],
@@ -332,10 +337,10 @@ for (int i = 0; i < count; i++)
     ],
     // The empty "" at the end is their contact link. Put it in when they give you one, like "https://their-portfolio"
     people: [
-      [t("Rungratsamee Faengchai", "รุ้งรัศมี แฝงชัย"), t("Co-designer, lead UX/UI designer", "Co-designer และหัวหน้าทีม UX/UI"), ""],
-      [t("Nattaya Sriwattanapong", "ณัฐธยาน์ ศรีวัฒนพงศ์"), t("Character design and animation", "ออกแบบตัวละครและ animation"), ""],
-      [t("Keerati Koonprayoonsawad", "กีรติ คุณประยูรสวัสดิ์"), t("Environment art and level design", "งานภาพฉากและออกแบบด่าน"), ""],
-      [t("Peerapat Keatisuda", "พีรพัฒน์ เกียรติสุดา"), t("UX/UI design and map building", "ออกแบบ UX/UI และสร้าง map"), ""],
+      [t("Rungratsamee Faengchai", "รุ้งรัศมี แฝงชัย"), "Co-designer, lead UX/UI designer", ""],
+      [t("Nattaya Sriwattanapong", "ณัฐธยาน์ ศรีวัฒนพงศ์"), "Character designer, animator", ""],
+      [t("Keerati Koonprayoonsawad", "กีรติ คุณประยูรสวัสดิ์"), "Environment artist, level designer", ""],
+      [t("Peerapat Keatisuda", "พีรพัฒน์ เกียรติสุดา"), "UX/UI designer, map builder", ""],
     ],
     credits: [
       t("My four teammates made all the art and animation, and they helped me design the game too.",
@@ -367,7 +372,7 @@ for (int i = 0; i < count; i++)
     reel: "",
     play: "",
     links: [],
-    facts: { Role: t("Developer, game design, programmer", "Developer, ออกแบบเกม, programmer"), Team: t("Team of five", "ทีมห้าคน"), Time: t("September to December 2026", "กันยายนถึงธันวาคม 2026"), "Made with": "Unreal Engine 5, Blueprints" },
+    facts: { Role: "Developer, game designer, programmer", Team: t("Five students", "นักศึกษาห้าคน"), Time: t("September to December 2026", "กันยายนถึงธันวาคม 2026"), "Made with": "Unreal Engine 5, Blueprints" },
     owned: [
       t("The time economy, where the clock only moves when you act", "ระบบเวลา ที่นาฬิกาเดินเมื่อผู้เล่นลงมือทำเท่านั้น"),
       t("Needs, moods and daily requests for every animal", "ความต้องการ อารมณ์ และคำขอประจำวันของสัตว์ทุกตัว"),
@@ -395,11 +400,11 @@ for (int i = 0; i < count; i++)
         intro: t("Walking around is free. Feeding, petting, cleaning and treating all cost minutes, so each day is a string of choices about who needs you most.",
           "เดินไปไหนก็ไม่เสียเวลา แต่การให้อาหาร ลูบ ทำความสะอาด และรักษาล้วนใช้เวลา แต่ละวันจึงเต็มไปด้วยการเลือกว่าใครต้องการเรามากที่สุด"),
         wins: [
-          ["0", t("Kept walking free", "เดินไม่เสียเวลา"), t("Only actions, waiting and sleeping move the clock, so exploring the sanctuary never costs you.",
+          [t("Walk", "เดิน"), t("Kept walking free", "เดินไม่เสียเวลา"), t("Only actions, waiting and sleeping move the clock, so exploring the sanctuary never costs you.",
             "มีแค่การลงมือทำ การรอ และการนอนที่ทำให้เวลาเดิน การเดินสำรวจจึงไม่เสียอะไร")],
           [t("Replay", "Replay"), t("Kept every animal living while you're busy", "ให้สัตว์ทุกตัวใช้ชีวิตต่อตอนที่เรายุ่ง"), t("When the clock jumps ahead, every animal is replayed over the skipped minutes: in 5-minute steps while awake, and in hour blocks overnight.",
             "เมื่อเวลากระโดดไปข้างหน้า สัตว์ทุกตัวจะถูกจำลองตามเวลาที่ข้ามไป ทีละ 5 นาทีตอนกลางวัน และทีละชั่วโมงตอนกลางคืน")],
-          ["5", t("Gave every animal its own hours", "ให้สัตว์แต่ละตัวมีเวลาของตัวเอง"), t("Five activity patterns, from early birds to night owls, decide when each animal is up.",
+          [t("Wake", "ตื่น"), t("Gave every animal its own hours", "ให้สัตว์แต่ละตัวมีเวลาของตัวเอง"), t("Five activity patterns, from early birds to night owls, decide when each animal is up.",
             "รูปแบบการใช้ชีวิตห้าแบบ ตั้งแต่ตื่นเช้าไปจนถึงตื่นกลางคืน กำหนดว่าสัตว์แต่ละตัวจะตื่นเมื่อไร")],
         ],
         bars: {
@@ -536,7 +541,7 @@ for (int i = 0; i < count; i++)
     reel: "",
     play: "",
     links: [],
-    facts: { Role: t("Developer, game design, programmer", "Developer, ออกแบบเกม, programmer"), Team: t("Three students", "นักศึกษาสามคน"), Time: t("Since November 2026", "ตั้งแต่พฤศจิกายน 2026"), "Made with": "Unity 6, C#, URP, TopDown Engine" },
+    facts: { Role: "Developer, game designer, programmer", Team: t("Three students", "นักศึกษาสามคน"), Time: t("Since November 2026", "ตั้งแต่พฤศจิกายน 2026"), "Made with": "Unity 6, C#, URP, TopDown Engine" },
     owned: [
       t("The three-colour parry, evade, daze and stun", "Parry สามสี การ evade และระบบ daze กับ stun"),
       t("The combo that turns good defence into faster guns", "ระบบ combo ที่เปลี่ยนการป้องกันให้เป็นปืนที่ยิงเร็วขึ้น"),
@@ -569,7 +574,7 @@ for (int i = 0; i < count; i++)
             "การโจมตีที่ใหญ่ขึ้นต้องตอบด้วยท่าที่ใหญ่ขึ้น ชาร์จ heavy ไว้แล้วปล่อยตอนที่ศัตรูฟาดมา")],
           [t("Red", "แดง"), t("Dodge it", "ต้องหลบ"), t("Red can't be parried. Dash at the end of the wind-up for a little slow motion and some energy.",
             "สีแดง parry ไม่ได้ ต้อง dash ตอนศัตรูง้างสุด แล้วจะได้ slow motion นิดหน่อยพร้อม energy")],
-          ["0", t("Gave the parry no cooldown", "ให้ parry ไม่มี cooldown"), t("Melee should be fast enough to spam, so a missed parry never locks you out.",
+          [t("Spam", "รัว"), t("Gave the parry no cooldown", "ให้ parry ไม่มี cooldown"), t("Melee should be fast enough to spam, so a missed parry never locks you out.",
             "Melee ควรเร็วจนกดรัว ๆ ได้ parry พลาดจึงไม่ทำให้ต้องรอ")],
         ],
       },
@@ -581,11 +586,11 @@ for (int i = 0; i < count; i++)
         intro: t("The combo isn't a new move. It rewards the ones you already have: every parry or dodge is +1, and every +1 makes your guns fire 10% faster.",
           "Combo ไม่ใช่ท่าใหม่ แต่เป็นรางวัลให้ท่าที่มีอยู่แล้ว parry หรือหลบได้ครั้งหนึ่งได้ +1 และทุก +1 ทำให้ปืนยิงเร็วขึ้น 10%"),
         wins: [
-          [t("5 sec", "5 วิ"), t("Kept it alive by playing, not waiting", "ทำให้ combo อยู่ได้ด้วยการเล่น ไม่ใช่การรอ"), t("Every +1 and every kill resets a 5-second timer. Melee hits add a little time and sliding slows the timer, but one hit on you loses the lot.",
+          [t("Keep", "ต่อ"), t("Kept it alive by playing, not waiting", "ทำให้ combo อยู่ได้ด้วยการเล่น ไม่ใช่การรอ"), t("Every +1 and every kill resets a 5-second timer. Melee hits add a little time and sliding slows the timer, but one hit on you loses the lot.",
             "ทุก +1 และทุกครั้งที่ฆ่าศัตรูได้จะรีเซ็ตเวลา 5 วินาที ตี melee โดนได้เวลาเพิ่มนิดหน่อย และตอน slide เวลาเดินช้าลง แต่ถ้าโดนตีครั้งเดียว combo หายหมด")],
           ["Wild", t("Made the game push back", "ให้เกมสู้กลับ"), t("At 8 and 16 combo, one more enemy may attack at once. The better you play, the harder it gets.",
             "เมื่อ combo ถึง 8 และ 16 ศัตรูจะโจมตีพร้อมกันได้เพิ่มอีกตัว ยิ่งเล่นเก่ง เกมยิ่งยาก")],
-          ["×1.2", t("Turned parries into a stun", "เปลี่ยน parry ให้เป็น stun"), t("Parries also fill the enemy's daze bar. When it's full, the enemy is stunned for about 4 seconds and takes 20% more damage.",
+          ["Stun", t("Turned parries into a stun", "เปลี่ยน parry ให้เป็น stun"), t("Parries also fill the enemy's daze bar. When it's full, the enemy is stunned for about 4 seconds and takes 20% more damage.",
             "Parry ยังเติมแถบ daze ของศัตรูด้วย เมื่อเต็ม ศัตรูจะโดน stun ราว 4 วินาที และรับ damage เพิ่ม 20%")],
         ],
         bars: {
@@ -612,7 +617,7 @@ for (int i = 0; i < count; i++)
             "ต้อง dash ออกจากวงให้ทัน")],
           ["Elite", t("Chains yellow, yellow, red", "ต่อท่าเหลือง เหลือง แดง"), t("Every swing dashes at you, so walking away doesn't work. It also charges, leap-slams and throws a big orange swing.",
             "ทุกครั้งที่ฟาดจะพุ่งเข้ามาด้วย เดินหนีจึงไม่รอด และยังมีท่าพุ่งชน กระโดดทุบ และฟาดใหญ่สีส้ม")],
-          ["2·1·1", t("Limited who attacks at once", "จำกัดว่าใครโจมตีได้พร้อมกัน"), t("Two melee, one ranged and one big enemy at a time. The rest roam around instead of circling you.",
+          [t("Turns", "คิว"), t("Limited who attacks at once", "จำกัดว่าใครโจมตีได้พร้อมกัน"), t("Two melee, one ranged and one big enemy at a time. The rest roam around instead of circling you.",
             "Melee สองตัว ระยะไกลหนึ่งตัว และตัวใหญ่หนึ่งตัวต่อครั้ง ที่เหลือจะเดินไปมาแทนที่จะวนล้อมผู้เล่น")],
         ],
       },
@@ -667,7 +672,7 @@ for (int i = 0; i < count; i++)
     color: "#c17a55",
     line: t("A bakery that gets busier every day. Read the orders, bake fast, and keep people smiling until closing time.",
       "ร้านเบเกอรีที่วุ่นขึ้นทุกวัน อ่าน order อบให้ทัน แล้วทำให้ลูกค้ายิ้มได้จนปิดร้าน"),
-    job: t("I designed and built the whole game: systems, code, UI and UX.", "ออกแบบและสร้างเกมนี้คนเดียวทั้งเกม ทั้งระบบ, code, UI และ UX"),
+    job: t("I designed and built the whole game: systems, code and UX/UI.", "ออกแบบและสร้างเกมนี้คนเดียวทั้งเกม ทั้งระบบ, code และ UX/UI"),
     logo: "logo.webp",
     mascot: "cake.png",
     cover: "cover.jpg",
@@ -676,7 +681,7 @@ for (int i = 0; i < count; i++)
     play: "",
     links: [[t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/bake-it"]],
     facts: {
-      Role: t("Developer, programming, game design, UI and UX", "Developer, programming, ออกแบบเกม, UI และ UX"),
+      Role: "Developer, game designer, programmer, UX/UI designer",
       Team: t("Solo", "ทำคนเดียว"),
       Time: t("August to September 2025", "สิงหาคมถึงกันยายน 2025"),
       "Made with": "Unity 6, C#, Illustrator",
@@ -685,7 +690,7 @@ for (int i = 0; i < count; i++)
     owned: [
       t("The design: customers, recipes, prices and a week that gets harder", "ออกแบบเกม: ลูกค้า สูตรขนม ราคา และหนึ่งสัปดาห์ที่ยากขึ้นเรื่อย ๆ"),
       t("All 20 scripts, about 2,900 lines of C#", "Script ทั้งหมด 20 ไฟล์ เป็น C# ราว 2,900 บรรทัด"),
-      t("The UI and UX, from the order bubbles to the recipe tooltip", "UI และ UX ตั้งแต่ bubble ของ order ไปจนถึง tooltip บอกสูตร"),
+      t("The UX/UI, from the order bubbles to the recipe tooltip", "UX/UI ตั้งแต่ bubble ของ order ไปจนถึง tooltip บอกสูตร"),
       t("The café layout, and what gets added to it each day", "การจัดร้าน และของที่เพิ่มเข้ามาในแต่ละวัน"),
     ],
     team: [],
@@ -713,11 +718,11 @@ for (int i = 0; i < count; i++)
           note: t("Hit the goal and the next day opens. Miss it and you try the same day again.", "ถึงเป้าก็ได้ไปวันต่อไป ไม่ถึงก็ลองวันเดิมอีกครั้ง"),
         },
         wins: [
-          [t("2×", "2 เท่า"), t("Doubled the crowd right after opening", "เพิ่มลูกค้าเป็นสองเท่าหลังเปิดร้านไม่นาน"), t("Customers start coming every 2.5 seconds instead of 5. If there is no room, the next one holds off and tries again, so it gets busy but never jams.",
+          [t("Rush", "แน่น"), t("Doubled the crowd right after opening", "เพิ่มลูกค้าเป็นสองเท่าหลังเปิดร้านไม่นาน"), t("Customers start coming every 2.5 seconds instead of 5. If there is no room, the next one holds off and tries again, so it gets busy but never jams.",
             "จากที่ลูกค้ามาทุก 5 วินาทีกลายเป็นทุก 2.5 วินาที ถ้าร้านเต็ม คนต่อไปจะรอแล้วลองใหม่ ร้านจึงแน่นแต่ไม่ค้าง")],
-          [t("Early", "ก่อน"), t("Let you bake before anyone asks", "อบเผื่อไว้ก่อนได้โดยไม่ต้องรอ order"), t("The quiet minutes are for guessing what people will want and filling the shelf before the crowd arrives.",
+          [t("Prep", "เผื่อ"), t("Let you bake before anyone asks", "อบเผื่อไว้ก่อนได้โดยไม่ต้องรอ order"), t("The quiet minutes are for guessing what people will want and filling the shelf before the crowd arrives.",
             "ช่วงที่ร้านเงียบจึงเป็นเวลาเดาว่าลูกค้าจะอยากได้อะไร แล้วเตรียมขนมไว้ก่อนคนจะแน่น")],
-          [t("17 sec", "17 วิ"), t("Made restocking a decision", "ทำให้การ restock เป็นเรื่องที่ต้องคิด"), t("One ingredient takes 4.5 seconds to arrive and fifteen take 17. A big order is faster per item, but you can't order again until it lands.",
+          [t("Bulk", "ตุน"), t("Made restocking a decision", "ทำให้การ restock เป็นเรื่องที่ต้องคิด"), t("One ingredient takes 4.5 seconds to arrive and fifteen take 17. A big order is faster per item, but you can't order again until it lands.",
             "วัตถุดิบหนึ่งชิ้นใช้เวลา 4.5 วินาที ส่วนสิบห้าชิ้นใช้ 17 วินาที สั่งทีละมาก ๆ จึงคุ้มกว่า แต่ระหว่างรอจะสั่งเพิ่มไม่ได้")],
         ],
         bars: {
@@ -850,7 +855,7 @@ for (int i = 0; i < count; i++)
     cover: "cover.jpg",
     reel: "reel.mp4",
     links: [[t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/last-minutes"]],
-    facts: { Role: t("Programming and UX design", "เขียนโปรแกรมและออกแบบ UX"), Team: t("Six students", "นักศึกษาหกคน"), Time: t("3 days, for SU ICT Design Jam 2025", "3 วัน ที่งาน SU ICT Design Jam 2025"), "Made with": "Unity" },
+    facts: { Role: "Programmer, UX designer", Team: t("Six students", "นักศึกษาหกคน"), Time: t("3 days, for SU ICT Design Jam 2025", "3 วัน ที่งาน SU ICT Design Jam 2025"), "Made with": "Unity 2022" },
     points: [
       [SKILL.design, t("You only need the mouse", "ใช้แค่ mouse ก็เล่นได้"),
         t("Every game is about fast reactions, so I kept them all to the mouse. Click the notes, drag the coins, hold to keep the motorbike up. A mistake costs you seconds, not the round.",
@@ -874,7 +879,7 @@ for (int i = 0; i < count; i++)
     cover: "cover.jpg",
     reel: "reel.mp4",
     links: [[t("Play it", "ลองเล่น"), "https://kimsim-kimsoot.itch.io/sled-it"]],
-    facts: { Role: t("Game design and programming", "ออกแบบเกมและเขียนโปรแกรม"), Team: t("Solo", "ทำคนเดียว"), Time: t("August to September 2025", "สิงหาคมถึงกันยายน 2025"), "Made with": "Unity 6" },
+    facts: { Role: "Game designer, programmer", Team: t("Solo", "ทำคนเดียว"), Time: t("August to September 2025", "สิงหาคมถึงกันยายน 2025"), "Made with": "Unity 6" },
     points: [
       [SKILL.design, t("Trees are there to stop you", "ต้นไม้มีไว้หยุดคุณ"),
         t("Hit one and it throws you back while the avalanche keeps coming. Flip off a ramp for 3 safe seconds, or turn into a reindeer and smash straight through.",
@@ -921,7 +926,7 @@ for (int i = 0; i < count; i++)
     play: "",
     links: [],
     facts: {
-      Role: t("Developer, programming, UX and UI", "Developer, programming, UX และ UI"),
+      Role: "Developer, programmer, UX/UI designer",
       Team: "",
       Time: t("2023 to 2024", "2023 ถึง 2024"),
       "Made with": "Roblox Studio, Luau, Fusion",
@@ -1024,7 +1029,7 @@ for (int i = 0; i < count; i++)
         title: t("New projectiles without new systems", "เพิ่ม projectile ใหม่ได้โดยไม่ต้องสร้างระบบใหม่"),
         look: "light",
         intro: t("FastCast tells the game about each moment in a projectile's life. I gave every moment a slot, and a weapon lists which behaviours go in it.",
-          "FastCast บอกเกมทุกช่วงชีวิตของ projectile จึงทำให้แต่ละช่วงมี slot ของตัวเอง แล้วอาวุธแค่ระบุว่าจะใส่ behavior ไหน"),
+          "FastCast บอกเกมทุกช่วงชีวิตของ projectile จึงทำให้แต่ละช่วงมี slot ของตัวเอง แล้วอาวุธแค่ระบุว่าจะใส่ behaviour ไหน"),
         flow: {
           title: t("The life of a projectile", "ชีวิตของ projectile"),
           steps: [
@@ -1039,7 +1044,7 @@ for (int i = 0; i < count; i++)
         wins: [
           ["6", t("Gave each moment its own slot", "ให้แต่ละช่วงมี slot ของตัวเอง"), t("Homing, bouncing, piercing and exploding are small separate scripts. To make a new weapon, I fill in the slots.",
             "การไล่ตาม กระดอน ทะลุ และระเบิด เป็น script เล็ก ๆ แยกกัน จะทำอาวุธใหม่ก็แค่ใส่ลงใน slot")],
-          [t("Add", "เพิ่ม"), t("Made new behaviours easy to add", "เพิ่ม behavior ใหม่ได้ง่าย"), t("Put a new script in the folder for that moment and every weapon can use it. The firing code stays the same.",
+          [t("Add", "เพิ่ม"), t("Made new behaviours easy to add", "เพิ่ม behaviour ใหม่ได้ง่าย"), t("Put a new script in the folder for that moment and every weapon can use it. The firing code stays the same.",
             "วาง script ใหม่ใน folder ของช่วงนั้น อาวุธทุกชิ้นก็ใช้ได้เลย โดยไม่ต้องแก้ code การยิง")],
           [t("Reuse", "ใช้ซ้ำ"), t("Stopped making new models for every shot", "ไม่ต้องสร้าง model ใหม่ทุกครั้งที่ยิง"), t("The game works out from a weapon's stats how many projectiles it needs, makes them once, and uses them again and again.",
             "เกมคำนวณจาก stat ของอาวุธว่าต้องมี projectile กี่ชิ้น สร้างไว้ครั้งเดียว แล้วนำกลับมาใช้ซ้ำ")],
@@ -1109,6 +1114,7 @@ for (int i = 0; i < count; i++)
     play: "",              // a link to a web build, or the whole itch.io embed code between backticks ` `
     links: [],             // [[t("Play the demo", ""), "https://you.itch.io/game"]]
     // award: { title: "", event: "", text: t("", ""), image: "", link: "", linkText: "" },
+    // Role: always names, in this order: Developer, game designer, programmer, UX/UI designer
     facts: { Role: t("", ""), Team: t("", ""), Time: t("", ""), "Made with": "" },
     owned: [],             // [t("First thing", ""), t("Second thing", "")]
     team: [],

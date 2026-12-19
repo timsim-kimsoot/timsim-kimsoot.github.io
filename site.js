@@ -107,12 +107,13 @@ const picture = g => g.clip ? media(g, { file: g.clip, poster: g.cover }, "quiet
 
 const feature = g => `<article ${theme(g)}><div class="feature">
   <a class="pic" href="#${g.id}" tabindex="-1" aria-hidden="true">${picture(g)}</a>
-  <div class="copy"><h3>${name(g)}</h3>
+  <div class="copy"><h3>${name(g)}</h3>${status(g)}
     ${g.award ? `<p class="prize">${g.award.title}, ${g.award.event}</p>` : ""}
     <p>${g.line || tip(...TIPS.line)}</p>
     <p class="small meta">${[g.facts["Made with"]?.split(",")[0], g.facts.Team, g.facts.Time].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
     <a class="pill" href="#${g.id}">${w("See how I made it")}</a></div></div></article>`;
 
+const status = g => g.status ? `<p class="status">${g.status}</p>` : "";
 const card = g => `<a ${theme(g)} href="#${g.id}"><div class="card"><div class="pic">${picture(g)}</div>
   <h3>${g.title}</h3><p>${g.line}</p></div></a>`;
 
@@ -127,6 +128,12 @@ const more = g => {
       <p class="small meta">${Object.values(g.facts).filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>${need(g, "facts")}${pills(g.links)}${need(g, "play")}</div></div>
   <div class="points">${g.points.map(([skill, title, text, pic]) => `<div>${pic ? `<img src="${src(g, pic)}" alt="" loading="lazy">` : ""}<p class="shows">${skill}</p><h3>${title}</h3><p>${text}</p></div>`).join("")}</div>${need(g, "points")}
   ${g.credits.map(p => `<p class="small">${p}</p>`).join("")}${need(g, "credits")}</section>`;
+};
+
+// Big games that aren't finished, two to a row
+const wip = () => {
+  const all = shown().filter(g => g.status);
+  return all.length ? `<div class="pair">${all.map(feature).join("")}</div>` : "";
 };
 
 // The black Roblox bar, it opens to show every Roblox game
@@ -159,10 +166,11 @@ const skill = k => `<div class="skill"><b>${named(k)}</b><div>${k.proof ? `<p>${
   ? `<div class="pics">${k.pics.map(f => media({ id: "skills", title: k.name }, { file: f }, "quiet")).join("")}</div>` : ""}</div></div>`;
 
 function home(small, dropped, open) {
-  const big = shown().filter(g => g.big && !g.roblox);
+  const big = shown().filter(g => g.big && !g.roblox && !g.status);
   return `<header class="hello drip">${nav()}
     <div class="hello-in"><div><h1>${me.role}</h1><p>${me.intro}</p></div>${mascot()}</div></header>
   <main><h2 class="sr" id="to-games">${w("Games")}</h2>${big.map(feature).join("")}
+  ${wip()}
   ${roblox(dropped)}
   <div id="to-more">${more(small)}</div>
   <section id="to-skills" class="skills">${skills(open)}</section>
@@ -215,7 +223,7 @@ function game(g) {
   const all = shown().filter(x => x.big), next = all[(all.indexOf(g) + 1) % all.length];
   const embed = g.play?.match(/src="([^"]+)"/)?.[1] ?? g.play;
   return `<div ${theme(g)}><header class="deep drip">${nav()}<div class="hero"><div>
-      <h1>${name(g)}</h1>
+      <h1>${name(g)}</h1>${status(g)}
       ${g.award ? `<p class="prize">${g.award.title}, ${g.award.event}</p>` : ""}
       <p>${g.line}</p>${need(g, "line")}${g.job ? `<p class="small">${g.job}</p>` : need(g, "job")}
       ${g.cases?.length > 1 ? `<nav aria-label="${w("On this page")}">${g.cases.filter((c, i, all) => all.findIndex(x => x.name === c.name) === i).map(c => `<a href="#${g.id}/${c.id}">${c.name}</a>`).join("")}</nav>` : ""}

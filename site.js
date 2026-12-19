@@ -110,12 +110,14 @@ const feature = g => `<article ${theme(g)}><div class="feature">
   <div class="copy"><h3>${name(g)}</h3>${status(g)}
     ${g.award ? `<p class="prize">${g.award.title}, ${g.award.event}</p>` : ""}
     <p>${g.line || tip(...TIPS.line)}</p>
+    ${role(g)}
     <p class="small meta">${[g.facts["Made with"]?.split(",")[0], g.facts.Team, g.facts.Time].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</p>
     <a class="pill" href="#${g.id}">${w("See how I made it")}</a></div></div></article>`;
 
 const status = g => g.status ? `<p class="status">${g.status}</p>` : "";
+const role = g => g.facts.Role ? `<p class="role">${g.facts.Role}</p>` : "";
 const card = g => `<a ${theme(g)} href="#${g.id}"><div class="card"><div class="pic">${picture(g)}</div>
-  <h3>${g.title}</h3><p>${g.line}</p></div></a>`;
+  <h3>${g.title}</h3>${role(g)}<p>${g.line}</p></div></a>`;
 
 // "More games": the list, or one small game in its place
 const more = g => {

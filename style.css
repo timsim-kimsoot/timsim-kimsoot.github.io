@@ -14,7 +14,7 @@
 --deep:#14492e;--deepink:#f0fde8;
 --light:#d3ec4a;--lightink:#1d2c03;
 --mid:#86d15c;--midink:#0c2a14;
---pop:#ff7a45;--popink:#2a0b00}
+--pop:#4fb9ec;--popink:#04222f}
 .theme.bake-it{--ink:#33201a;
 --deep:#6d3b26;--deepink:#fff6ec;
 --light:#b9d4f7;--lightink:#17294a;
@@ -86,6 +86,7 @@ article:nth-of-type(even) .copy::before{right:auto;left:calc(100% - 3px);mask-im
 .prize{font-weight:700;color:var(--light)}
 .status{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:999px;background:var(--mid);color:var(--midink);font-weight:700;font-size:15px}.hero .status{margin:10px 0 0}
 .feature .status{margin:0;background:var(--pop);color:var(--popink)}
+.role{font-weight:700}.feature .role{font-size:17px;margin-bottom:-12px}.cards .role{font-size:15px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .pair article .feature{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
 .pair article .pic{order:0}.pair .feature .pic>*{height:auto}
@@ -145,6 +146,7 @@ article:nth-of-type(even) .copy::before{right:auto;left:calc(100% - 3px);mask-im
 figure{margin:0}.case aside{display:grid;gap:20px}
 figcaption{font-size:15px;margin-top:8px}
 .wins{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.alone .wins:has(>:only-child){grid-template-columns:minmax(0,600px);justify-content:center}
 .wins li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:start}
 .wins b{font:var(--weight) 46px/1 var(--display);font-variant-numeric:tabular-nums}.wins b.long{font-size:32px}
 .wins strong{display:block;font-size:19px;line-height:1.35;margin-bottom:4px}
